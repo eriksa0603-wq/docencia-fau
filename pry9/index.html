@@ -153,9 +153,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 </section>
 
 <section class="panel" id="p-referentes">
-  <h2>Obras de referencia</h2>
-  <p>Mira estas obras con una pregunta concreta: cómo el edificio entrega suelo a la ciudad, cómo se ordena el programa y qué relación tiene con la calle. Los enlaces llevan a la publicación original con sus fotografías y planos.</p>
+  <h2>Referentes premiados</h2>
+  <p>Proyectos premiados en bienales (BIAU, BAQ, Premio Rogelio Salmona) o ganadores de concursos públicos; algunos no están construidos. Míralos con una pregunta concreta: cómo el edificio entrega suelo a la ciudad, cómo se ordena el programa y qué relación tiene con la calle o el agua. Los enlaces llevan a la publicación original con fotografías, planos y láminas.</p>
+  <h3>Ruta arquitectónica</h3>
   <div class="grid2" id="refs"></div>
+  <h3>Ruta urbana</h3>
+  <div class="grid2" id="refs-urb"></div>
   <h3>Lecturas comentadas en clase</h3>
   <ul>
     <li>Peter Zumthor, <em>Atmósferas</em>: la atmósfera del espacio como punto de partida del proyecto.</li>
@@ -237,51 +240,59 @@ const SVG = {
   <text x="190" y="140" font-size="10" text-anchor="middle" fill="currentColor" stroke="none">fase 3</text>`)
 };
 
-const R = {
- sesc:'<a href="https://en.wikipedia.org/wiki/SESC_Pompeia" target="_blank" rel="noopener">SESC Pompéia</a> (Lina Bo Bardi, São Paulo)',
- espana:'<a href="https://www.archdaily.com/2565/espana-library-giancarlo-mazzanti" target="_blank" rel="noopener">Parque Biblioteca España</a> (Giancarlo Mazzanti, Medellín)',
- antioquia:'<a href="https://www.archdaily.com/955776/antioquias-educational-parks-13-examples-of-learning-centered-infrastructure-in-colombia" target="_blank" rel="noopener">Parques educativos de Antioquia</a> (ArchDaily, 13 obras)',
- marinilla:'<a href="https://arquitecturaviva.com/works/el-equipo-mazzanti-educational-park-in-marinilla-colombia-2b4s7" target="_blank" rel="noopener">Parque Educativo de Marinilla</a> (El Equipo Mazzanti)',
- superkilen:'<a href="https://www.archdaily.com/286223/superkilen-topotek-1-big-architects-superflex" target="_blank" rel="noopener">Superkilen</a> (Topotek 1, BIG y Superflex, Copenhague)',
- malecon:'<a href="https://en.wikipedia.org/wiki/Malec%C3%B3n_Sim%C3%B3n_Bol%C3%ADvar" target="_blank" rel="noopener">Malecón Simón Bolívar</a> (Guayaquil)'
+const REF = {
+ tejedoras:{n:'Las Tejedoras', a:'Natura Futura · Juan Carlos Bamba', l:'Ecuador', p:'Premio XIII BIAU', u:'https://www.metalocus.es/es/noticias/centro-comunitario-productivo-las-tejedoras-por-natura-futura-arquitectura-juan-carlos', q:'Centro comunitario productivo: programa pequeño, construcción local y un espacio colectivo que organiza todo.', r:'arq'},
+ chaki:{n:'Chaki Wasi, centro de artesanías de Shalalá', a:'La Cabina de la Curiosidad', l:'Ecuador', p:'Premio XIII BIAU', u:'https://www.metalocus.es/es/noticias/chaki-wasi-centro-de-artesanias-de-la-comunidad-de-shalala-por-la-cabina-de-la-curiosidad', q:'Equipamiento para una comunidad: el partido nace del paisaje y de la forma de trabajo de quienes lo usan.', r:'arq'},
+ sanblas:{n:'Centro Cultural Aduana de San Blas', a:'Colectivo C733', l:'México', p:'Premio XIII BIAU', u:'https://www.metalocus.es/es/noticias/una-nueva-relacion-con-el-pasado-portuario-centro-cultural-aduana-de-san-blas-por', q:'Rehabilitación de un edificio portuario patrimonial como centro cultural abierto a la ciudad.', r:'arq'},
+ nacajuca:{n:'Casa de Música Nacajuca', a:'Colectivo C733', l:'México', p:'Gran Premio BAQ 2022', u:'https://www.archdaily.com/es/992453/casa-de-musica-nacajuca-gana-el-gran-premio-de-la-bienal-panamericana-de-arquitectura-de-quito-2022-baq-2022', q:'Equipamiento público de clima cálido húmedo: sombra, ventilación cruzada y planta baja abierta.', r:'arq'},
+ biobio:{n:'Teatro Regional del Biobío', a:'Smiljan Radic, Gabriela Medrano, Eduardo Castillo', l:'Chile', p:'Gran Premio BAQ 2022', u:'https://www.archdaily.com/es/992588/teatro-regional-de-bio-bio-disenado-por-smiljan-radic-gabriela-medrano-y-eduardo-castillo-gana-el-gran-premio-de-la-baq-2022', q:'Un partido claro: volumen simple, envolvente y borde de río.', r:'arq'},
+ vigia:{n:'Parque Educativo Vigía del Fuerte', a:'Mauricio Valencia, Diana Herrera, Lucas Serna, Farhid Maya', l:'Colombia', p:'Premio Rogelio Salmona 2024', u:'https://www.archdaily.com/518718/vigia-del-fuerte-educational-park-mauricio-valencia-diana-herrera-lucas-serna-farhid-maya', q:'Equipamiento comunitario en territorio ribereño: cubierta que hace plaza y aulas que se abren.', r:'arq'},
+ teopanzolco:{n:'Centro Cultural Teopanzolco', a:'Isaac Broid + PRODUCTORA', l:'México', p:'Mención Premio Rogelio Salmona 2024', u:'https://www.archdaily.com/883746/teopanzolco-cultural-center-isaac-broid-plus-productora', q:'La cubierta del edificio se vuelve espacio público y mirador.', r:'arq'},
+ chapinero:{n:'Centro Felicidad Chapinero (proyecto de concurso)', a:'Alejandro Rogelis Arquitectura', l:'Bogotá, Colombia', p:'Primer lugar, concurso público', u:'https://www.archdaily.com/es/919573/alejandro-rogelis-arquitectura-disenaran-el-centro-felicidad-chapinero-en-bogota', q:'Propuesta de concurso para un equipamiento social y comunitario en altura: cómo se presentan esquemas, cortes y programa.', r:'arq'},
+ cautin:{n:'Parque Urbano Isla Cautín', a:'Osvaldo Moreno Flores', l:'Chile', p:'Premio XIII BIAU', u:'https://www.metalocus.es/es/noticias/infraestructura-para-la-resiliencia-urbana-parque-urbano-isla-cautin-por-osvaldo-moreno', q:'Parque de borde fluvial como infraestructura de resiliencia frente a inundaciones.', r:'urb'},
+ uva:{n:'UVA, Unidades de Vida Articulada', a:'EPM', l:'Medellín, Colombia', p:'Premio Rogelio Salmona 2024', u:'https://www.archdaily.com/941465/the-story-of-how-medellin-turned-its-water-reservoirs-into-public-parks', q:'Infraestructura de agua convertida en parques y equipamientos de barrio.', r:'urb'},
+ grancolombiano:{n:'Recuperación del Parque Grancolombiano', a:'Jorge Emilio Buitrago Gutiérrez y equipo', l:'Villa del Rosario, Colombia', p:'Primer lugar, concurso público · Premio BAQ 2022', u:'https://www.archdaily.com/es/02-237701/primer-lugar-concurso-publico-para-la-recuperacion-parque-grancolombia', q:'Proyecto de concurso de espacio público patrimonial: plan general, recorridos y piezas.', r:'urb'},
+ somes:{n:'Recuperación del entorno del río Someș', a:'PRÁCTICA', l:'Rumanía', p:'Premio XIII BIAU', u:'https://www.metalocus.es/es/noticias/oportunidad-de-intercambios-para-la-ciudad-recuperacion-del-entorno-del-rio-somes-por-practica', q:'Proyecto urbano de ribera por tramos: secciones, pisos, vegetación y mobiliario.', r:'urb'},
+ cuenca:{n:'Ciclovía Cuenca Unida', a:'Pablo Esteban Ochoa Pesantez y equipo', l:'Cuenca, Ecuador', p:'Premio nacional BAQ 2022, espacio público', u:'https://www.archdaily.com/994706/these-are-the-winning-projects-of-the-pan-american-biennial-of-architecture-of-quito-2022-baq2022', q:'Paisaje urbano de orilla de río en una ciudad ecuatoriana. El enlace lleva a la lista de premiados.', r:'urb'}
 };
+const R = Object.fromEntries(Object.entries(REF).map(([k,v])=>[k,`<a href="${v.u}" target="_blank" rel="noopener">${v.n}</a> (${v.p})`]));
 
 const E = [
  {id:'E1', fecha:'Viernes 18 de diciembre', pct:25, tl:'Pin-up 5',
   arq:{t:'Partido y zonificación de planta baja con espacio público', svg:'partido',
    items:['Frase de concepto: la idea generadora que sale del diagnóstico del polígono.','Partido en 4 a 6 esquemas: ciudad, organización y clima.','Zonificación de planta baja junto con el espacio público que entrega el proyecto.','Dos secciones esquemáticas.','Maqueta de estudio.'],
-   formato:'Láminas en PDF y maqueta física', ref:['sesc','espana'], extra:true},
+   formato:'Láminas en PDF y maqueta física', ref:['nacajuca','tejedoras'], extra:true},
   urb:{t:'Estrategia urbana', svg:'estrategia',
    items:['Estrategia urbana general para el polígono.','Carácter y vocación de cada calle transversal.','Esquemas de relación entre espacios públicos y equipamientos.','Maqueta de estudio del tramo.'],
-   formato:'Láminas en PDF y maqueta física', ref:['superkilen','malecon']}},
+   formato:'Láminas en PDF y maqueta física', ref:['cautin','uva']}},
  {id:'E2', fecha:'Lunes 4 de enero', pct:55, tl:'Entrega del receso',
   arq:{t:'Anteproyecto en plantas: la entrega del receso', svg:'implantacion',
    items:['Implantación en el sitio, escala 1:500.','Todas las plantas, escala 1:200.','Malla estructural y circulación vertical.','Cuadro de áreas del programa.','Dos cortes generales.','Maqueta de estudio 1:200.'],
-   formato:'PDF en Moodle antes de las 12:30 y maqueta en clase', ref:['espana','marinilla']},
+   formato:'PDF en Moodle antes de las 12:30 y maqueta en clase', ref:['chapinero','vigia']},
   urb:{t:'Plan maestro urbano', svg:'plan',
    items:['Plan maestro urbano, escala 1:1000 o 1:500.','Tres secciones viales propuestas, escala 1:200.','Elección y justificación de la pieza estratégica a desarrollar.'],
-   formato:'PDF en Moodle antes de las 12:30', ref:['superkilen','malecon']}},
+   formato:'PDF en Moodle antes de las 12:30', ref:['grancolombiano','somes']}},
  {id:'E3', fecha:'Viernes 8 de enero', pct:65, tl:'Pin-up 6',
   arq:{t:'Plantas y cortes con niveles', svg:'cortes',
    items:['Plantas con ejes, cotas y niveles.','Circulación y accesibilidad universal resueltas.','Cortes a escala 1:100 o 1:200.','Normativa del sector aplicada, con su fuente.'],
-   formato:'Láminas en PDF', ref:['sesc']},
+   formato:'Láminas en PDF', ref:['biobio','sanblas']},
   urb:{t:'Pieza estratégica', svg:'seccion',
    items:['Planta de la pieza estratégica, escala 1:200 o 1:250.','Secciones a escala 1:100.','Ajustes del plan maestro según la corrección de E2.'],
-   formato:'Láminas en PDF', ref:['superkilen']}},
+   formato:'Láminas en PDF', ref:['grancolombiano']}},
  {id:'E4', fecha:'Viernes 15 de enero', pct:75, tl:'',
   arq:{t:'Fachadas, materiales y especificaciones', svg:'fachada',
    items:['Cuatro fachadas.','Corte por muro, escala 1:50 o 1:20.','Especificaciones de materiales.','Estrategias bioclimáticas para el clima de Guayaquil.'],
-   formato:'Láminas en PDF', ref:['sesc','marinilla']},
+   formato:'Láminas en PDF', ref:['chaki','nacajuca']},
   urb:{t:'Materialidad del espacio público', svg:'detalle',
    items:['Pisos y pavimentos.','Especies vegetales y arbolado.','Mobiliario e iluminación.','Drenaje y detalles constructivos.'],
-   formato:'Láminas en PDF', ref:['superkilen']}},
+   formato:'Láminas en PDF', ref:['somes','cuenca']}},
  {id:'E5', fecha:'Viernes 22 de enero', pct:90, tl:'Pin-up 7',
   arq:{t:'Anteproyecto completo', svg:'axono',
    items:['Tres perspectivas.','Memoria del proyecto.','Crítica teórica con indicadores antes y después de la propuesta.'],
-   formato:'Láminas y memoria en PDF', ref:['espana','antioquia']},
+   formato:'Láminas y memoria en PDF', ref:['teopanzolco','vigia']},
   urb:{t:'Proyecto urbano completo', svg:'fases',
    items:['Proyecto urbano completo.','Indicadores recalculados antes y después.','Fases de ejecución.','Memoria del proyecto.'],
-   formato:'Láminas y memoria en PDF', ref:['superkilen','malecon']}},
+   formato:'Láminas y memoria en PDF', ref:['uva','cautin']}},
  {id:'E6', fecha:'Viernes 29 de enero', pct:95, tl:'Simulacro EXPOFAU',
   arq:{t:'Simulacro de EXPOFAU', svg:'lamina',
    items:['Láminas finales.','Infografía de la propuesta.','Maqueta final.','Presentación de 5 minutos.'],
@@ -330,15 +341,9 @@ document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-route]').forEach(x=>x.classList.toggle('on',x===b)); render(b.dataset.route);
 });
 
-const REFS = [
- {k:'sesc', q:'Un edificio que abre su planta baja a la ciudad y vuelve calle el interior.', e:'E1, E3, E4'},
- {k:'espana', q:'Un equipamiento público que construye mirador y plaza en un barrio de ladera.', e:'E1, E2, E5'},
- {k:'antioquia', q:'Equipamientos comunitarios pequeños, con programa flexible y espacio público propio.', e:'E5'},
- {k:'marinilla', q:'Módulos repetibles que se agrupan alrededor de patios.', e:'E2, E4'},
- {k:'superkilen', q:'Un proyecto urbano lineal con zonas de distinto carácter, mobiliario y pisos.', e:'Ruta urbana'},
- {k:'malecon', q:'Referente local de borde fluvial: leer con sentido crítico su relación con la ciudad.', e:'Ruta urbana'}
-];
-document.getElementById('refs').innerHTML = REFS.map(x=>`<div class="card"><p><strong>${R[x.k]}</strong></p><p>${x.q}</p><p class="meta">Útil para: ${x.e}</p></div>`).join('');
+const card = v => `<div class="card"><p class="meta" style="margin:0 0 4px"><span class="tag pct">${v.p}</span></p><p style="margin:4px 0"><strong><a href="${v.u}" target="_blank" rel="noopener">${v.n}</a></strong><br><span class="meta">${v.a} · ${v.l}</span></p><p>${v.q}</p></div>`;
+document.getElementById('refs').innerHTML = Object.values(REF).filter(v=>v.r==='arq').map(card).join('');
+document.getElementById('refs-urb').innerHTML = Object.values(REF).filter(v=>v.r==='urb').map(card).join('');
 
 function show(tab){
  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
