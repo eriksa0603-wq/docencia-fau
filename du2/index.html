@@ -153,8 +153,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 </section>
 
 <section class="panel" id="p-referentes">
-  <h2>Referentes premiados</h2>
-  <p>Intervenciones urbanas construidas y premiadas en premios o concursos de diseño urbano y de paisaje. Míralas con una pregunta concreta: cuál era el problema, qué estrategia se usó, cómo se construyó y qué resolvió. Los enlaces llevan a la publicación original con fotografías y planos.</p>
+  <h2>Referentes</h2>
+  <p>Dos grupos: planes y proyectos urbanos ecuatorianos de Boris Albornoz, para aprender a estructurar el plan maestro, e intervenciones construidas y premiadas en el mundo. Míralos con una pregunta concreta: cuál era el problema, qué estrategia se usó, cómo se construyó y qué resolvió. Los enlaces llevan a la publicación original con fotografías y planos.</p>
+  <h3>Planes y proyectos urbanos en Ecuador · Boris Albornoz</h3>
+  <p class="meta">Arquitecto cuencano, ganador del Premio Latinoamericano de Arquitectura Rogelio Salmona 2016 por el Mercado 9 de Octubre y la Plaza Rotary. Sus planes y propuestas sirven de modelo para estructurar un plan maestro: sistemas, borde de agua, movilidad y proyectos. Los enlaces llevan a su sitio, con planos e imágenes.</p>
+  <div class="grid2" id="refs-ec"></div>
+  <h3>Intervenciones premiadas en el mundo</h3>
   <div class="grid2" id="refs"></div>
   <h3>Cómo se usan en la matriz de trazabilidad</h3>
   <ol>
@@ -239,11 +243,17 @@ const REF = {
  houtan:{n:'Shanghai Houtan Park', a:'Turenscape · Kongjian Yu', l:'Shanghái, China', p:'ASLA 2010 · Award of Excellence', u:'https://asla.org/2010awards/006.html', q:'Un borde industrial se vuelve parque lineal con un humedal que depura el agua del río y terrazas que salvan el desnivel.'},
  yanweizhou:{n:'Yanweizhou Park', a:'Turenscape', l:'Jinhua, China', p:'WAF 2015 · World Landscape of the Year', u:'https://www.dezeen.com/2015/11/06/turenscape-yanweizhou-park-landscape-of-the-year-2015-award-world-architecture-festival/', q:'Topografía que se deja inundar y puentes que unen las comunidades de las dos orillas.'},
  cheonggye:{n:'Restauración del Cheonggyecheon', a:'Gobierno Metropolitano de Seúl · SeoAhn Total Landscape', l:'Seúl, Corea del Sur', p:'Veronica Rudge Green Prize 2010', u:'https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration', q:'Se retira una autopista elevada y se abre el cauce: el borde de agua es de 3,3 a 5,9 °C más fresco y el centro gana transporte público.'},
- madrid:{n:'Madrid Río', a:'Ginés Garrido · Burgos & Garrido, Porras La Casta, Rubio & Álvarez-Sala, West 8', l:'Madrid, España', p:'Veronica Rudge Green Prize 2015', u:'https://en.wikipedia.org/wiki/Madrid_R%C3%ADo', q:'Se entierra la M-30 y las orillas del Manzanares pasan a ser un parque que une los barrios de las dos márgenes.'},
+ madrid:{n:'Madrid Río', a:'Ginés Garrido · Burgos & Garrido, Porras La Casta, Rubio & Álvarez-Sala, West 8', l:'Madrid, España', p:'Veronica Rudge Green Prize 2015', u:'https://www.gsd.harvard.edu/exhibition/madrid-rio', q:'Se entierra la M-30 y las orillas del Manzanares pasan a ser un parque que une los barrios de las dos márgenes.'},
  parquesrio:{n:'Parques del Río Medellín', a:'Latitud Taller de Arquitectura y Ciudad', l:'Medellín, Colombia', p:'Primer premio · concurso público 2013', u:'https://www.metalocus.es/es/noticias/latitud-ganadores-del-concurso-de-diseno-parque-del-rio-medellin', q:'El río como eje ambiental y de espacio público: vía soterrada y parque botánico en superficie.'},
  pui:{n:'Proyecto Urbano Integral Nororiental', a:'Alcaldía de Medellín · EDU · Alejandro Echeverri', l:'Medellín, Colombia', p:'Veronica Rudge Green Prize 2013', u:'https://www.gsd.harvard.edu/2013/08/2013-green-prize-in-urban-design', q:'Movilidad, espacio público y equipamientos en un solo proyecto, construido con la comunidad.'},
+ barranco:{n:'Plan Especial El Barranco', a:'Boris Albornoz · GAD Municipal de Cuenca', l:'Cuenca, Ecuador · 2004', p:'Plan aprobado', u:'https://www.borisalbornoz.com/proyectos/plan-especial-el-barranco/', q:'Plan de 111,7 ha en el borde sur del centro histórico: diagnóstico integral, uso del suelo con nuevas centralidades, vialidad y flujos peatonales, recorrido de plazas y áreas verdes, y 61 proyectos identificados.', g:'ec'},
+ banado:{n:'Concurso Bañado Norte', a:'Boris Albornoz', l:'Asunción, Paraguay · 2017', p:'Propuesta de concurso', u:'https://www.borisalbornoz.com/proyectos/concurso-banado-norte-asuncion/', q:'Humedal urbano ordenado en tres sistemas: agua (estructurante), verde y urbano. Corredores peatonales de las quebradas al río, senderos elevados y nodos de transporte terrestre y fluvial.', g:'ec'},
+ ambato:{n:'Corredor ambiental de las márgenes del río Ambato', a:'Boris Albornoz · GAD Municipal de Ambato', l:'Ambato, Ecuador · 2016', p:'Estudio de prefactibilidad', u:'https://www.borisalbornoz.com/proyectos/revitalizacion-del-corredor-ambiental-de-las-margenes-del-rio-ambato/', q:'Un borde de río que dividía la ciudad se abre con escalinatas, miradores, bulevares y puentes; se quitan muros, se recupera flora nativa y se suman usos de recreación y un centro comunitario.', g:'ec'},
+ uleam:{n:'Quebrada del Campus ULEAM', a:'Boris Albornoz · Universidad Laica Eloy Alfaro de Manabí', l:'Manta, Ecuador · 2022', p:'Propuesta', u:'https://www.borisalbornoz.com/quebrada-campus-uleam-manta/', q:'Campus cerrado y pensado para el auto que se abre: peatonalización en un radio de 400 m, pisos permeables, la quebrada como eje verde con árboles nativos y una pasarela elevada de madera.', g:'ec'},
+ tomebamba:{n:'Alameda 12 de Abril, segunda etapa', a:'Boris Albornoz · GAD Municipal de Cuenca', l:'Cuenca, Ecuador · 2005', p:'Propuesta', u:'https://www.borisalbornoz.com/alameda-universitaria/', q:'Margen del río Tomebamba frente a la universidad: se alejan los autos del río y se da prioridad al peatón y al verde, con un puente nuevo.', g:'ec'},
  rica:{n:'Campus del Rwanda Institute for Conservation Agriculture', a:'MASS Design Group', l:'Bugesera, Ruanda', p:'Veronica Rudge Green Prize 2025', u:'https://allafrica.com/stories/202507220504.html', q:'Plan maestro de campus con un eje que ordena los usos, manejo del agua y materiales y mano de obra locales.'}
 };
+Object.values(REF).forEach(v=>{if(!v.g)v.g='int'});
 const R = Object.fromEntries(Object.entries(REF).map(([k,v])=>[k,`<a href="${v.u}" target="_blank" rel="noopener">${v.n}</a>`]));
 
 const GYE='Guía de Diseño de Calles de Guayaquil', WRI1='WRI, Entornos urbanos caminables y seguros', WRI2='WRI, Ciudades más seguras mediante el diseño', UCE='UCE, Manual de diseño de calles activas y caminables';
@@ -251,10 +261,10 @@ const GYE='Guía de Diseño de Calles de Guayaquil', WRI1='WRI, Entornos urbanos
 const E = [
  {id:'E0', fecha:'Martes 22 de diciembre', pct:20, tl:'Plan masa ajustado', t:'Plan masa ajustado', svg:['matriz','masa'],
   items:['Estrategias del diseño urbano, con su código (E1, E2…), objetivo y meta medible.','Implantación del diseño urbano: el plan masa ajustado, con la ubicación y el código de cada estrategia.','Matriz de trazabilidad de las estrategias: conflicto del diagnóstico, evidencia (atlas, FODA o diagnóstico del 1P), acción, meta, lugar en el plano y referente.','Dos piezas estratégicas candidatas (P1 y P2), marcadas en la implantación, con una frase que justifica cada una.','No se presentan fichas.'],
-  formato:'Un PDF por equipo, A3 horizontal', ref:['rica','pui']},
+  formato:'Un PDF por equipo, A3 horizontal', ref:['uleam','rica','pui']},
  {id:'E1', fecha:'Jueves 7 de enero', pct:75, tl:'Entrega del receso · sesión crítica', t:'Plan maestro completo', svg:['lynch','seccion'],
   items:['Seis mapas del plan maestro a escala 1:1000: lectura del campus actual (Lynch), viales y movilidad, variedad de usos, paisaje y áreas verdes, frente del estero, y espacio público y conexión con los barrios. Ver la pestaña Mapas del receso.','Plan maestro integrado a escala 1:1000.','Clasificación de cada vía del campus y de su entorno según la jerarquía V1 a V7 del PUGS, y una sección propuesta a escala 1:200 por cada tipo de vía presente, frente a la actual. Siempre una sección del borde del estero.','Confirmación de la pieza estratégica, elegida entre P1 y P2.','Tabla de indicadores con valor actual y meta, ordenada en tres grupos: cambios físicos y operativos, cambios de uso y función, e impactos.','Autoevaluación con la lista de chequeo del Anexo II de la Guía de Guayaquil.'],
-  formato:'PDF en Moodle hasta las 17:00', ref:['madrid','bishan']},
+  formato:'PDF en Moodle hasta las 17:00', ref:['barranco','banado','ambato']},
  {id:'E2', fecha:'Jueves 14 de enero', pct:85, tl:'Pin-up', t:'Pieza estratégica: forma urbana y percepción', svg:['pieza'],
   items:['Modelo 3D del plan maestro y de la pieza.','Planta de la pieza a escala 1:500 o 1:250, con niveles, pavimentos, vegetación, zonas de estancia y accesibilidad universal.','Cortes a escala 1:200 de la pieza, los edificios y el borde.','Lectura de la forma urbana de la pieza: sendas, bordes, nodos, hitos y distritos (Lynch).','Recorrido serial: de 5 a 8 vistas a nivel peatonal tomadas del modelo 3D (Cullen).'],
   formato:'Láminas en PDF', ref:['yanweizhou','houtan']},
@@ -271,11 +281,11 @@ const E = [
 
 const MAPAS = [
  {t:'0 · Lectura del campus actual', svg:'lynch', d:'Sendas, bordes, nodos, hitos y distritos del campus tal como está hoy. Es la base de los otros cinco mapas: cada propuesta responde a algo que este mapa muestra.', lect:'Lynch (1960), <em>La imagen de la ciudad</em>, los cinco elementos.', ref:[]},
- {t:'1 · Viales y movilidad', svg:'viales', d:'Clasificación de cada vía según la jerarquía V1 a V7 del PUGS, red peatonal y ciclista continua, accesos desde las avenidas, parqueo reducido o reubicado y paradas de transporte público.', lect:`${GYE}, sistema vial urbano (p. 27) y propuestas por tipo de vía (pp. 238–267).`, ref:['madrid','cheonggye']},
- {t:'2 · Variedad de usos', svg:'usos', d:'Usos propuestos (académico, recreativo, servicios, comercio, verde, borde), qué se abre al barrio y en qué horario, y el eje que los ordena. El campus se lee como un equipamiento con su entorno.', lect:`${WRI1}, capítulo 2: usuarios, escala de estudio y funcionalidad de equipamientos (p. 21).`, ref:['rica','pui']},
- {t:'3 · Paisaje y áreas verdes', svg:'verde', d:'Red de verde continua, arbolado de sombra con especies nativas, superficie permeable y recorrido del agua lluvia hasta el estero.', lect:`${GYE}, áreas verdes y arbolado (p. 130). ${WRI1}, capítulo 5: infraestructura verde.`, ref:['bishan','parquesrio']},
- {t:'4 · Frente del estero', svg:'borde', d:'Tratamiento del borde por tramos: tipo de orilla, niveles que el agua puede ocupar, accesos al agua, manglar y depuración. Base: atlas e imágenes satelitales y de calle, con fuente y fecha.', lect:`${WRI1}, sección 4.9, Malecón (p. 107). Clase de borde urbano e hidrología del martes 22.`, ref:['bishan','houtan','yanweizhou']},
- {t:'5 · Espacio público y conexión con los barrios', svg:'conexion', d:'Nodos, plazas, ejes y cruces que unen el campus con los barrios vecinos y con la otra orilla. Cada acceso lleva su sección.', lect:`${WRI2}, tamaño de cuadras, conectividad y acceso a destinos (pp. 21–27). ${UCE}, calles caminables y redes peatonales.`, ref:['yanweizhou','pui']}
+ {t:'1 · Viales y movilidad', svg:'viales', d:'Clasificación de cada vía según la jerarquía V1 a V7 del PUGS, red peatonal y ciclista continua, accesos desde las avenidas, parqueo reducido o reubicado y paradas de transporte público.', lect:`${GYE}, sistema vial urbano (p. 27) y propuestas por tipo de vía (pp. 238–267).`, ref:['barranco','madrid','cheonggye']},
+ {t:'2 · Variedad de usos', svg:'usos', d:'Usos propuestos (académico, recreativo, servicios, comercio, verde, borde), qué se abre al barrio y en qué horario, y el eje que los ordena. El campus se lee como un equipamiento con su entorno.', lect:`${WRI1}, capítulo 2: usuarios, escala de estudio y funcionalidad de equipamientos (p. 21).`, ref:['uleam','rica','pui']},
+ {t:'3 · Paisaje y áreas verdes', svg:'verde', d:'Red de verde continua, arbolado de sombra con especies nativas, superficie permeable y recorrido del agua lluvia hasta el estero.', lect:`${GYE}, áreas verdes y arbolado (p. 130). ${WRI1}, capítulo 5: infraestructura verde.`, ref:['uleam','bishan','parquesrio']},
+ {t:'4 · Frente del estero', svg:'borde', d:'Tratamiento del borde por tramos: tipo de orilla, niveles que el agua puede ocupar, accesos al agua, manglar y depuración. Base: atlas e imágenes satelitales y de calle, con fuente y fecha.', lect:`${WRI1}, sección 4.9, Malecón (p. 107). Clase de borde urbano e hidrología del martes 22.`, ref:['ambato','banado','bishan','houtan']},
+ {t:'5 · Espacio público y conexión con los barrios', svg:'conexion', d:'Nodos, plazas, ejes y cruces que unen el campus con los barrios vecinos y con la otra orilla. Cada acceso lleva su sección.', lect:`${WRI2}, tamaño de cuadras, conectividad y acceso a destinos (pp. 21–27). ${UCE}, calles caminables y redes peatonales.`, ref:['tomebamba','yanweizhou','pui']}
 ];
 
 const LECT = [
@@ -320,7 +330,8 @@ document.getElementById('list').innerHTML = E.map(e=>`<article class="card ent" 
 document.getElementById('mapas').innerHTML = MAPAS.map(m=>`<article class="card ent2" style="margin:14px 0"><div class="mapsvg">${SVG[m.svg]}</div><div><h3 style="margin-top:0">${m.t}</h3><p>${m.d}</p><div class="lect"><strong>Lectura:</strong> ${m.lect}</div>${refline(m.ref)}</div></article>`).join('');
 document.getElementById('lect').innerHTML = '<tr><th>Para</th><th>Documento</th><th>Qué leer</th><th>Qué se aplica</th></tr>' + LECT.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 const card = v => `<div class="card"><p class="meta" style="margin:0 0 4px"><span class="tag pct">${v.p}</span></p><p style="margin:4px 0"><strong><a href="${v.u}" target="_blank" rel="noopener">${v.n}</a></strong><br><span class="meta">${v.a} · ${v.l}</span></p><p>${v.q}</p></div>`;
-document.getElementById('refs').innerHTML = Object.values(REF).map(card).join('');
+document.getElementById('refs').innerHTML = Object.values(REF).filter(v=>v.g==='int').map(card).join('');
+document.getElementById('refs-ec').innerHTML = Object.values(REF).filter(v=>v.g==='ec').map(card).join('');
 
 function show(tab){
  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
