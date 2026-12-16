@@ -83,314 +83,97 @@ tr:last-child td{border-bottom:0}
 .eg{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
 .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:14px}
+
+.ent{margin:14px 0}
+.ent summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ent summary::-webkit-details-marker{display:none}
+.ent .id{font:700 15px "Source Sans 3";background:var(--ug);color:#fff;border-radius:8px;padding:4px 9px}
+.ent .t{font-weight:700;font-size:18px}
+.ent .f{color:var(--muted);font-size:14px;margin-left:auto}
+.ent .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.concept{border-left:4px solid var(--accent);padding:8px 12px;background:var(--chip);border-radius:0 10px 10px 0}
+.timeline li.ent-d::before{background:var(--ug-2)}
+.wk{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.chain span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
+.chain b{color:var(--muted)}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <span class="badge">UG · FAU</span>
-    <div><strong>Facultad de Arquitectura y Urbanismo</strong><small>Carrera de Arquitectura · Universidad de Guayaquil</small></div>
-  </div>
-</header>
-
+<header class="top"><div class="wrap"><span class="badge">UG · FAU</span><div><strong>Facultad de Arquitectura y Urbanismo</strong><small>Carrera de Arquitectura · Universidad de Guayaquil</small></div></div></header>
 <div class="wrap hero">
-  <div class="kicker">Elaboración de Proyectos · ARQ-S-CO-9-17 · CII 2026-2027</div>
-  <h1>Proyecto de tesis: de la inquietud al problema de investigación</h1>
-  <p class="lead">Aquí encuentran la ruta del semestre, la guía del Ejercicio 1 y el registro de parejas. Revisen la nómina, acuerden con su compañera o compañero y registren su modalidad antes de la fecha límite.</p>
-  <div class="actions">
-    <a class="btn primary" id="btnForm" href="#" target="_blank" rel="noopener">Registrar mi pareja o modalidad</a>
-    <a class="btn ghost" id="btnGuia" href="#" target="_blank" rel="noopener">Descargar guía del Ejercicio 1</a>
-  </div>
-  <p class="note" id="formNote">El registro pide iniciar sesión con tu cuenta @ug.edu.ec. Si trabajas en pareja o trío, solo una persona del grupo llena el formulario.</p>
+  <div class="kicker">Elaboración de Proyectos · ARQ-S-CO-9-17 · CII 2026-2027 · Segundo parcial</div>
+  <h1>Del marco referencial al partido arquitectónico</h1>
+  <p class="lead">En el segundo parcial completan el Capítulo II del documento preliminar (marco referencial) y construyen el Capítulo V (propuesta) hasta el partido. Cada entrega es una sección de la plantilla: el examen se arma con sus entregas corregidas, sin empezar de nuevo.</p>
+  <div class="chain"><span>2.1 Marco teórico</span><b>→</b><span>Usuarios y necesidades</span><b>→</b><span>Programa y esquemas</span><b>→</b><span>Contexto</span><b>→</b><span>Análogos</span><b>→</b><span>Matriz</span><b>→</b><span>Áreas y zonificación</span><b>→</b><span>Partido</span></div>
+  <div class="actions"><a class="btn primary" href="https://campusvirtual3.ug.edu.ec/course/view.php?id=2380" target="_blank" rel="noopener">Ir al aula virtual</a><a class="btn ghost" href="#entregas">Ver las entregas</a></div>
   <div class="people">
     <div class="card"><div class="role">Docente</div><strong>Arq. Erik Sánchez Armijos, MSc</strong><br><a href="mailto:erik.sancheza@ug.edu.ec">erik.sancheza@ug.edu.ec</a></div>
-    <div class="card"><div class="role">Clases</div><strong>Virtuales · miércoles y viernes</strong><br>10:00 – 12:00</div>
-    <div class="card"><div class="role">Entrega Ejercicio 1</div><strong id="fechaEntrega"></strong><br>Tarea en el aula virtual</div>
+    <div class="card"><div class="role">Clases virtuales</div><strong>Miércoles y viernes</strong><br>10:00 – 12:00</div>
+    <div class="card"><div class="role">Cierre de cada entrega</div><strong>Miércoles, 10:00</strong><br>Buzón de Moodle · un PDF por grupo</div>
   </div>
 </div>
-
-<nav class="tabs" aria-label="Secciones">
-  <div class="wrap">
-    <a href="#parejas" data-tab="parejas">Parejas</a>
-    <a href="#ruta" data-tab="ruta">Ruta del semestre</a>
-    <a href="#ejercicio" data-tab="ejercicio">Ejercicio 1</a>
-    <a href="#lineas" data-tab="lineas">Líneas temáticas</a>
-  </div>
-</nav>
-
+<nav class="tabs" aria-label="Secciones"><div class="wrap">
+  <a href="#calendario" data-tab="calendario">Calendario</a>
+  <a href="#entregas" data-tab="entregas">Entregas</a>
+  <a href="#documento" data-tab="documento">Documento del TFC</a>
+  <a href="#ruta" data-tab="ruta">Ruta del semestre</a>
+  <a href="#reglas" data-tab="reglas">Reglas</a>
+</div></nav>
 <main class="wrap">
-
-<!-- PAREJAS -->
-<section class="panel" id="parejas">
-  <h2>Registro de parejas</h2>
-  <p class="lead">El paralelo tiene 35 estudiantes: <strong>todos trabajan en pareja</strong>, salvo un único trío, cuyo cupo ya está ocupado. Una persona solo puede figurar en un registro. Si su nombre aparece como <em>Revisar</em>, su registro está incompleto o duplicado: escriba al docente.</p>
-  <div class="stats">
-    <div class="card stat"><div class="n" id="sTotal">0</div><div class="l">Estudiantes en nómina</div></div>
-    <div class="card stat"><div class="n" id="sPareja">0</div><div class="l">En pareja</div></div>
-    <div class="card stat"><div class="n" id="sTrio">0</div><div class="l">En el trío</div></div>
-    <div class="card stat"><div class="n" id="sSin">0</div><div class="l">Sin registro</div></div>
-  </div>
-  <div class="card">
-    <strong id="barLabel">0 / 0 estudiantes registrados</strong>
-    <div class="bar" style="margin-top:10px"><span id="bP" style="background:var(--ok)"></span><span id="bI" style="background:var(--ug-2)"></span><span id="bR" style="background:var(--no)"></span></div>
-    <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>En pareja</span><span><i class="dot" style="background:var(--ug-2)"></i>En el trío</span><span><i class="dot" style="background:var(--no)"></i>Revisar</span><span><i class="dot" style="background:var(--chip);border:1px solid var(--line)"></i>Sin registro</span></div>
-  </div>
-  <div class="tools">
-    <button class="chipbtn on" data-f="todos">Todos</button>
-    <button class="chipbtn" data-f="pareja">En pareja</button>
-    <button class="chipbtn" data-f="trio">En trío</button>
-    <button class="chipbtn" data-f="sin">Sin registro</button>
-    <button class="chipbtn" data-f="revisar">Revisar</button>
-    <input type="search" id="q" placeholder="Buscar por apellido o nombre" aria-label="Buscar estudiante">
-  </div>
-  <div class="tablebox">
-    <table>
-      <thead><tr><th>Estudiante</th><th>Situación</th><th>Pareja</th><th>Línea temática</th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-  <p class="note">Actualizado: <span id="upd"></span>. La página se actualiza con las respuestas del formulario; un registro puede tardar en aparecer.</p>
+<section class="panel" id="calendario">
+  <h2>Calendario del segundo parcial</h2>
+  <p class="lead">Los miércoles cierra la entrega de la semana y se presenta el siguiente producto. Los viernes son clase práctica y asesoría por grupos.</p>
+  <div class="tools"><button class="chipbtn on" data-c="todo">Todo</button><button class="chipbtn" data-c="entrega">Solo entregas</button></div>
+  <ul class="timeline" id="cal"></ul>
 </section>
-
-<!-- RUTA -->
+<section class="panel" id="entregas">
+  <h2>Entregas: qué son y cómo se hacen</h2>
+  <p class="lead">Cada entrega trae su idea central, el paso a paso y la rúbrica. Toquen una entrega para abrirla. La consigna oficial y el buzón están en el aula virtual.</p>
+  <div id="ents"></div>
+</section>
+<section class="panel" id="documento">
+  <h2>Dónde va cada entrega en el documento preliminar</h2>
+  <p class="lead">Usen la plantilla del documento preliminar publicada en el aula. No cambien el orden ni la numeración.</p>
+  <div class="tablebox"><table><thead><tr><th>Sección</th><th>Contenido</th><th>Entrega</th></tr></thead><tbody id="doc"></tbody></table></div>
+</section>
 <section class="panel" id="ruta">
   <h2>Ruta del semestre</h2>
-  <p class="lead">Unidad 1: investigación (problema, objetivos, marco teórico, metodología). Unidad 2: programación arquitectónica (necesidades, esquemas, relaciones, zonificación, partido).</p>
+  <p class="lead">Unidad 1: investigación. Unidad 2: programación arquitectónica.</p>
   <ul class="timeline" id="timeline"></ul>
   <h3>Evaluación (sílabo)</h3>
-  <div class="tablebox"><table>
-    <thead><tr><th>Componente</th><th>Peso</th><th>Actividades</th></tr></thead>
-    <tbody>
-      <tr><td>Gestión formativa</td><td>33</td><td>Trabajo participativo en clases; reporte de talleres y equipos colaborativos</td></tr>
-      <tr><td>Gestión práctica y autónoma</td><td>33</td><td>Exposiciones individuales y grupales; uso de acervos bibliotecarios; talleres</td></tr>
-      <tr><td>Acreditación y validación</td><td>34</td><td>Exámenes teóricos y prácticos; otros productos</td></tr>
-    </tbody>
-  </table></div>
+  <div class="tablebox"><table><thead><tr><th>Componente</th><th>Peso</th><th>Actividades</th></tr></thead><tbody>
+    <tr><td>Gestión formativa</td><td>33</td><td>Trabajo participativo en clases; reporte de talleres y equipos colaborativos</td></tr>
+    <tr><td>Gestión práctica y autónoma</td><td>33</td><td>Exposiciones individuales y grupales; uso de acervos bibliotecarios; talleres</td></tr>
+    <tr><td>Acreditación y validación</td><td>34</td><td>Exámenes teóricos y prácticos; otros productos</td></tr></tbody></table></div>
 </section>
-
-<!-- EJERCICIO -->
-<section class="panel" id="ejercicio">
-  <h2>Ejercicio 1: de la inquietud a la línea temática</h2>
-  <p class="lead">Esta semana no se pide un tema definitivo. Se pide una exploración bien observada. El tema se precisa en la semana 2 y el problema en la semana 3. La guía completa trae ejemplos resueltos y las fichas F1 a F4.</p>
-
-  <h3>Temática, tema y problema</h3>
+<section class="panel" id="reglas">
+  <h2>Reglas de entrega</h2>
   <div class="grid2">
-    <div class="card"><div class="role">Temática · semana 1</div><strong>Campo amplio de interés</strong><div class="eg">Espacio público y clima urbano</div></div>
-    <div class="card"><div class="role">Tema · semana 2</div><strong>Objeto + sitio/lugar + época, hasta 15 palabras</strong><div class="eg">Sombra y confort en las plazas del centro de Guayaquil, 2027</div></div>
-    <div class="card"><div class="role">Problema · semana 3</div><strong>Pregunta en presente, hasta 20 palabras</strong><div class="eg">¿Qué factor físico limita el uso diurno de las plazas del centro de Guayaquil en 2027?</div></div>
+    <div class="card"><div class="role">Formato</div><strong>Un solo PDF por grupo, en A4</strong><br>Dentro de la plantilla del documento preliminar. Los esquemas pueden ser a mano, escaneados con buena resolución.</div>
+    <div class="card"><div class="role">Quién sube</div><strong>Un integrante por grupo</strong><br>Con los nombres de todos en la primera línea del documento.</div>
+    <div class="card"><div class="role">Cierre</div><strong>Hora del buzón en Moodle</strong><br>La fecha y hora del aula virtual es la que vale.</div>
+    <div class="card"><div class="role">Fuentes</div><strong>APA 7.ª edición</strong><br>Cada figura con número, título y fuente. Todo autor citado está en las referencias, y al revés.</div>
+    <div class="card"><div class="role">Retroalimentación</div><strong>Se corrige antes de seguir</strong><br>Cada entrega parte de la anterior corregida. En el examen, el Anexo E resume cómo respondieron a la retroalimentación.</div>
+    <div class="card"><div class="role">Proyectos IX</div><strong>No se duplica el taller</strong><br>El programa y el diagnóstico vienen del taller; en ELP se justifican, se citan y se escriben.</div>
   </div>
-
-  <h3>Los cuatro pasos</h3>
-  <div class="steps">
-    <div class="card step"><strong>Diez situaciones observadas · Ficha F1</strong><br>Lugar concreto, qué ocurre y a quiénes afecta.<div class="eg">En la parada de bus frente a mi colegio no hay sombra; las personas esperan bajo el sol.</div></div>
-    <div class="card step"><strong>Tres líneas temáticas · Ficha F2</strong><br>Agrupen las situaciones afines. Nombren cada línea sin lugar ni año, con escala, lugar posible y personas involucradas.</div>
-    <div class="card step"><strong>Valoración con criterios · Ficha F3</strong><br>Relevancia, originalidad, viabilidad e interés personal, de 1 a 3, con una frase de justificación. Una viabilidad de 1 obliga a revisar la línea.</div>
-    <div class="card step"><strong>Intención de estudio · Ficha F4</strong><br>"Quiero estudiar… porque…", "Me preocupa no saber…", vínculo con FCI o Proyectos IX, una fuente y una persona clave.</div>
-  </div>
-
-  <h3>Entrega</h3>
-  <div class="tablebox"><table><tbody>
-    <tr><th>Qué</th><td>Un PDF con datos de identificación y fichas F1 a F4</td></tr>
-    <tr><th>Dónde</th><td>Tarea "Ejercicio 1" del aula virtual</td></tr>
-    <tr><th>Fecha límite</th><td id="fechaEntrega2"></td></tr>
-    <tr><th>Archivo</th><td>ELP_E1_Apellido1_Apellido2.pdf (pareja) · ELP_E1_Apellido1_Apellido2_Apellido3.pdf (trío)</td></tr>
-    <tr><th>Quién sube</th><td>En pareja o trío, una sola persona</td></tr>
-  </tbody></table></div>
 </section>
-
-<!-- LINEAS -->
-<section class="panel" id="lineas">
-  <h2>Líneas temáticas del paralelo</h2>
-  <p class="lead">Aquí aparecerán las líneas elegidas por cada pareja o persona tras la revisión del Ejercicio 1. Sirven para formar grupos de asesoría por afinidad temática.</p>
-  <div class="lines" id="linesBox"></div>
-</section>
-
 </main>
-
-<footer>
-  <div class="wrap">Elaboración de Proyectos (1214360) · Carrera de Arquitectura, FAU-UG · Fuentes: sílabo y plan analítico de la asignatura, período 2026-2027.</div>
-</footer>
-
+<footer><div class="wrap">Elaboración de Proyectos (1214360) · Carrera de Arquitectura, FAU-UG · Fuentes: sílabo y plan analítico de la asignatura, período 2026-2027. Actualizado: 16 de diciembre de 2026.</div></footer>
 <script>
-/* =========================================================
-   DATOS · edite solo este bloque para actualizar la página
-   ========================================================= */
-const DATA = {
-  actualizado: "21 de octubre de 2026, 10:15",
-  fechaEntrega: "Martes 20 de octubre de 2026, 23:59",
-  formsUrl: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=53YPJQVh40KC0L58RgrqWVGdHVB-G2BHl3gezOZxPkRUMUpQUEFNUzJMRjNPQlFMSFpZS0tQTkpWMC4u", // Microsoft Forms UG
-  guiaUrl: "guia-ejercicio-1.pdf",    // PDF de la guía, en la misma carpeta del repositorio
-  // Nómina: "APELLIDOS NOMBRES", una persona por línea
-  estudiantes: [
-    "Acosta Mejia Xiomara Dyan",
-    "Alcaciega Guanin Glenda Judith",
-    "Alvarado Suarez Danna Lissette",
-    "Cabrera Moncada Lia Gabriela",
-    "Calero Cisneros Edison Daniel",
-    "Camacho Ortiz Jazmin Alexandra",
-    "Campuzano Cañarte Ashley Del Rocio",
-    "Chavez Ashqui Ximena Andrea",
-    "Cornejo Zamora Adriana Stefania",
-    "Echeverria Ochoa Maria Belen",
-    "Elizalde Aristeguieta Mia Valentina",
-    "Escobar Villon Maria De Los Angeles",
-    "Garcia Fuentes Ricardo Alonso",
-    "Garcia Verduga Jorge Raul",
-    "Garzon Gallardo Luis Sixto",
-    "Guzman Aguirre Camila Luisanna",
-    "Iñiguez Castillo Addan Shaquile",
-    "Ladines Mora Nadia Pamela",
-    "Leon Santana Nixon Bernardo",
-    "Lindao Torres Reynaldo Ismael",
-    "Liriano Tomala Jeancarlos Josue",
-    "Martillo Mosquera Hillary Andrea",
-    "Mera Tomala Luisana Arelys",
-    "Negrete Cevallos Israel Jose",
-    "Perez Coral Jeremy Ademar",
-    "Saltos Canchingre Jeffry Adony",
-    "Torres Muñoz Melissa Katherine",
-    "Tumbaco Delgado Andy Alfredo",
-    "Veliz Lavayen Jean Pierre",
-    "Vera Espinoza Josue David",
-    "Villavicencio Vera Oswaldo Guillermo",
-    "Yepez Arias Emily Johanna",
-    "Yungan Valdez Mauro Patricio",
-    "Yuquilema Buñay Jose Antonio",
-    "Zambrano Murga Ericka Nicole"
-  ],
-  // Registros del formulario. modalidad: "pareja" o "trio". Solo se admite un trío; la opción individual quedó sin efecto el 20/10/2026. linea: texto libre o "".
-  registros: [
-    {integrantes: ["Torres Muñoz Melissa Katherine", "Chavez Ashqui Ximena Andrea"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Camacho Ortiz Jazmin Alexandra", "Yungan Valdez Mauro Patricio", "Echeverria Ochoa Maria Belen"], modalidad: "trio", linea: ""},
-    {integrantes: ["Ladines Mora Nadia Pamela", "Alcaciega Guanin Glenda Judith"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Yepez Arias Emily Johanna", "Escobar Villon Maria De Los Angeles"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Perez Coral Jeremy Ademar", "Garcia Verduga Jorge Raul"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Villavicencio Vera Oswaldo Guillermo", "Acosta Mejia Xiomara Dyan"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Liriano Tomala Jeancarlos Josue", "Yuquilema Buñay Jose Antonio"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Garzon Gallardo Luis Sixto", "Saltos Canchingre Jeffry Adony"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Elizalde Aristeguieta Mia Valentina", "Leon Santana Nixon Bernardo"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Cabrera Moncada Lia Gabriela", "Alvarado Suarez Danna Lissette"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Martillo Mosquera Hillary Andrea", "Guzman Aguirre Camila Luisanna"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Vera Espinoza Josue David", "Negrete Cevallos Israel Jose"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Mera Tomala Luisana Arelys", "Iñiguez Castillo Addan Shaquile"], modalidad: "pareja", linea: ""},
-    {integrantes: ["Garcia Fuentes Ricardo Alonso"], modalidad: "pareja", linea: ""}
-  ]
-};
-
-const RUTA = [
-  ["Semana 1 · 12–16 oct","Tema de investigación: objeto, sitio/lugar, época, criterios · Ejercicio 1",""],
-  ["Semana 2 · 19–23 oct","Exploración inicial: fuentes, entrevista, observación · Ejercicio 2",""],
-  ["Semana 3 · 26–30 oct","Planteamiento del problema, objetivos, justificación · Ejercicio 3",""],
-  ["Semana 4 · 2–6 nov","Revisión del capítulo 1 (2 y 3 nov feriados)",""],
-  ["Semana 5 · 9–13 nov","Variables, hipótesis, operacionalización · Jornada del Diseño",""],
-  ["Semana 6 · 16–20 nov","Marco referencial: teórico, conceptual, contextual y legal",""],
-  ["Semana 7 · 23–27 nov","Marco metodológico: enfoque, tipo, métodos, técnicas e instrumentos",""],
-  ["Semana 8 · 30 nov–4 dic","Examen del primer parcial","exam"],
-  ["Semanas 9–11 · 7–22 dic","Unidad 2: requerimientos de usuarios y programa de necesidades",""],
-  ["Semana 12 · 23 dic–1 ene","Vacaciones docentes y Año Nuevo","pause"],
-  ["Semanas 13–14 · 4–15 ene","Esquemas funcionales e integración con el programa",""],
-  ["Semanas 15–16 · 18–29 ene","Matriz de relaciones, estudio de áreas, zonificación · ExpoFAU",""],
-  ["Semana 17 · 1–5 feb","Factores condicionantes y partido arquitectónico",""],
-  ["Semana 18 · 8–16 feb","Carnaval (8–9 feb) · Examen del segundo parcial (10–16 feb)","exam"],
-  ["17–23 feb","Recuperación y mejoramiento · Fin del período: 25 feb 2027","pause"]
-];
-
-/* ======================= lógica ======================= */
-const norm = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim();
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-function build(){
-  const map = {};
-  DATA.estudiantes.forEach(n => map[norm(n)] = {nombre:n, regs:[]});
-  DATA.registros.forEach((r,i) => (r.integrantes||[]).forEach(n => {
-    const k = norm(n);
-    if(!map[k]) map[k] = {nombre:n, regs:[], fuera:true};
-    map[k].regs.push(i);
-  }));
-  const trios = DATA.registros.map((r,i)=>r.modalidad==="trio"?i:-1).filter(i=>i>=0);
-  const trioExtra = new Set(trios.slice(1));
-  return Object.values(map).map(e => {
-    let estado = "sin", pareja = "", linea = "";
-    const inc = e.regs.length===1 && DATA.registros[e.regs[0]].modalidad==="pareja" && (DATA.registros[e.regs[0]].integrantes||[]).length!==2;
-    if(e.regs.length > 1 || e.fuera || inc || (e.regs.length===1 && trioExtra.has(e.regs[0]))) estado = "revisar";
-    else if(e.regs.length === 1){
-      const r = DATA.registros[e.regs[0]];
-      estado = r.modalidad === "individual" ? "individual" : (r.modalidad === "trio" ? "trio" : "pareja");
-      pareja = (r.integrantes||[]).filter(n => norm(n) !== norm(e.nombre)).join(", ");
-      linea = r.linea || "";
-    }
-    return {...e, estado, pareja, linea};
-  }).sort((a,b) => norm(a.nombre).localeCompare(norm(b.nombre)));
-}
-
-const LABEL = {pareja:["En pareja","t-ok"], trio:["En trío","t-ok"], individual:["Individual","t-ok"], sin:["Sin registro","t-mid"], revisar:["Revisar","t-no"]};
-let filtro = "todos", rows = [];
-
-function render(){
-  const q = norm(document.getElementById("q").value);
-  const list = rows.filter(r => (filtro==="todos" || r.estado===filtro) && (!q || norm(r.nombre).includes(q)));
-  const tb = document.getElementById("tbody");
-  if(!DATA.estudiantes.length){
-    tb.innerHTML = '<tr><td colspan="4" class="empty">La nómina del paralelo se publicará en breve.</td></tr>'; return;
-  }
-  tb.innerHTML = list.length ? list.map(r => `<tr><td>${esc(r.nombre)}</td><td><span class="tag ${LABEL[r.estado][1]}">${LABEL[r.estado][0]}</span></td><td>${esc(r.pareja||"—")}</td><td>${esc(r.linea||"—")}</td></tr>`).join("")
-    : '<tr><td colspan="4" class="empty">Sin resultados para este filtro.</td></tr>';
-}
-
-function stats(){
-  const c = {pareja:0, trio:0, individual:0, sin:0, revisar:0};
-  rows.forEach(r => c[r.estado]++);
-  const total = rows.length || 0;
-  document.getElementById("sTotal").textContent = DATA.estudiantes.length;
-  document.getElementById("sPareja").textContent = c.pareja;
-  document.getElementById("sTrio").textContent = c.trio;
-  document.getElementById("sSin").textContent = c.sin;
-  const reg = c.pareja + c.trio + c.individual;
-  document.getElementById("barLabel").textContent = `${reg} / ${total} estudiantes registrados` + (c.revisar ? ` · ${c.revisar} por revisar` : "");
-  const pct = n => total ? (n/total*100)+"%" : "0";
-  document.getElementById("bP").style.width = pct(c.pareja);
-  document.getElementById("bI").style.width = pct(c.trio);
-  document.getElementById("bR").style.width = pct(c.revisar);
-}
-
-function lines(){
-  const g = {};
-  DATA.registros.forEach(r => { if(r.linea){ (g[r.linea] = g[r.linea] || []).push(r.integrantes.join(" y ")); } });
-  const box = document.getElementById("linesBox"), keys = Object.keys(g).sort();
-  box.innerHTML = keys.length ? keys.map(k => `<div class="card"><div class="role">${g[k].length} registro(s)</div><strong>${esc(k)}</strong><ul>${g[k].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
-    : '<div class="card empty">Las líneas temáticas se publicarán tras la revisión del Ejercicio 1.</div>';
-}
-
-function tabs(){
-  const ids = ["parejas","ruta","ejercicio","lineas"];
-  const show = () => {
-    const h = location.hash.replace("#","");
-    const id = ids.includes(h) ? h : "parejas";
-    ids.forEach(x => {
-      document.getElementById(x).classList.toggle("on", x===id);
-      document.querySelector(`[data-tab="${x}"]`).classList.toggle("on", x===id);
-    });
-  };
-  window.addEventListener("hashchange", show); show();
-}
-
-(function init(){
-  document.getElementById("upd").textContent = DATA.actualizado;
-  document.getElementById("fechaEntrega").textContent = DATA.fechaEntrega;
-  document.getElementById("fechaEntrega2").textContent = DATA.fechaEntrega;
-  const bf = document.getElementById("btnForm");
-  if(DATA.formsUrl){ bf.href = DATA.formsUrl; }
-  else { bf.setAttribute("aria-disabled","true"); document.getElementById("formNote").textContent = "El enlace de registro se habilitará en breve."; }
-  document.getElementById("btnGuia").href = DATA.guiaUrl;
-  document.getElementById("timeline").innerHTML = RUTA.map(([w,t,c]) => `<li class="${c}"><div class="when">${w}</div><div class="what">${t}</div></li>`).join("");
-  rows = build(); stats(); render(); lines(); tabs();
-  document.querySelectorAll(".chipbtn").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".chipbtn").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); filtro = b.dataset.f; render();
-  }));
-  document.getElementById("q").addEventListener("input", render);
-})();
+const CAL=[["Mié 16 dic", "S10", "clase", "Taller de redacción del 2.1 Marco teórico, desde el mapa de fuentes del Ejercicio 6."], ["Vie 18 dic", "S10", "entrega", "10:00 · Entrega del 2.1 Marco teórico redactado."], ["Vie 18 dic", "S10", "clase", "Clase: usuarios y necesidades. Consigna del Ejercicio 7."], ["Mié 23 dic", "S11", "entrega", "10:00 · Entrega del Ejercicio 7: usuarios y necesidades."], ["Mié 23 dic", "S11", "clase", "Crítica entre pares del E7. Clase: clasificación de necesidades y principios de diseño funcional. Consigna del Ejercicio 8."], ["24 dic – 5 ene", "S11–S12", "pausa", "Receso de fin de año (feriados 25 dic y 1 ene). Trabajo autónomo: Ejercicio 8."], ["Mié 6 ene", "S13", "entrega", "10:00 · Entrega del Ejercicio 8: programa justificado y esquemas funcionales."], ["Mié 6 ene", "S13", "clase", "Revisión del E8 en vivo y crítica entre pares. Ajuste del esquema."], ["Vie 8 ene", "S13", "clase", "Taller: del diagnóstico del sitio al 2.2 Marco contextual. Consigna del Ejercicio 9."], ["Mié 13 ene", "S14", "entrega", "10:00 · Entrega del Ejercicio 9: 2.2 Marco contextual."], ["Mié 13 ene", "S14", "clase", "Clase: integración del esquema funcional con el programa; cómo leer un análogo por su función. Consigna del Ejercicio 10."], ["Vie 15 ene", "S14", "clase", "Asesorías por grupos: análogos y esquema integrado."], ["Mié 20 ene", "S15", "entrega", "10:00 · Entrega del Ejercicio 10: modelos análogos y esquema funcional integrado."], ["Mié 20 ene", "S15", "clase", "Clase: principios de relaciones espaciales y construcción de la matriz de relaciones. Consigna del Ejercicio 11."], ["Vie 22 ene", "S15", "clase", "Clase práctica: matriz y diagrama de relaciones; marco conceptual."], ["Mié 27 ene", "S16", "entrega", "10:00 · Entrega del Ejercicio 11: matriz de relaciones y 2.4 Marco conceptual."], ["Mié 27 ene", "S16", "clase", "Clase: interpretación de la matriz, estudio de áreas y zonificación funcional. Consigna del Ejercicio 12."], ["Vie 29 ene", "S16", "clase", "Clase práctica: zonificación sobre el terreno y esquema inicial del partido."], ["Mié 3 feb", "S17", "entrega", "10:00 · Entrega del Ejercicio 12: estudio de áreas, zonificación y partido inicial."], ["Mié 3 feb", "S17", "clase", "Clase: factores condicionantes y 2.5 Marco legal y normativo. Objetivos y criterios de diseño (5.1 y 5.2)."], ["Vie 5 feb", "S17", "clase", "Revisión del documento preliminar completo con la rúbrica del examen (simulacro)."], ["8 – 9 feb", "S18", "pausa", "Carnaval (feriado nacional)."], ["Mié 10 feb", "S18", "examen", "10:00 · Examen del 2.º parcial: entrega del documento preliminar (capítulos II y V)."], ["Vie 12 feb", "S18", "examen", "Defensa del examen por grupo (10:00 – 12:00)."]];
+const ENT=[{"id": "2.1", "t": "Marco teórico redactado", "fecha": "Vie 18 dic 2026, 10:00", "doc": "2.1", "clase": "Mié 16 dic · Taller de redacción", "concepto": "Un marco teórico no es un resumen de autores: es la discusión que explica su fenómeno y que termina en criterios para el proyecto. Cada párrafo tiene cuatro partes: la idea del grupo, las fuentes que dialogan, la posición del grupo y el aporte al sitio.", "pasos": ["Corrijan la tabla del Ejercicio 6 con su retroalimentación.", "Escriban la entrada (fenómeno y dos variables), el 2.1.1 y el 2.1.2, de dos a tres párrafos cada uno.", "Cierren con el 2.1.3: criterios numerados, cada uno con su medida y el dibujo donde se comprueba.", "Revisen que todo autor citado esté en la lista APA 7, y al revés."], "rubrica": [["Estructura completa (entrada, 2.1.1, 2.1.2, 2.1.3)", 1], ["Párrafos por ideas, con las cuatro partes", 3], ["Fuentes citadas en el texto y en APA 7, con enlaces válidos", 2], ["Posición propia y relación con el sitio", 2], ["Criterios verificables, con su dibujo", 2]]}, {"id": "E7", "t": "Usuarios y necesidades", "fecha": "Mié 23 dic 2026, 10:00", "doc": "5.3", "clase": "Vie 18 dic · Identificación de necesidades", "concepto": "Una necesidad nace de una actividad, no de un ambiente. «Reunir a 120 personas dos veces al mes» es una necesidad; «un auditorio» ya es una solución. Primero se conoce a quién se diseña y qué hace; después se piensa en espacios.", "pasos": ["Copien la pregunta del Capítulo I, ya corregida.", "Identifiquen al menos tres grupos de usuarios, uno de operación y servicio, con cantidad, horario y fuente del dato.", "Escriban las actividades de cada grupo y deriven de ellas al menos ocho necesidades.", "Traduzcan cada necesidad en un requerimiento espacial verificable e indiquen su origen; al menos dos vienen de los criterios del 2.1."], "rubrica": [["Usuarios identificados y cuantificados, con horario y fuente", 3], ["Necesidades derivadas de actividades, no de ambientes", 2], ["Requerimientos espaciales verificables", 2], ["Origen trazable, con al menos dos criterios del 2.1", 2], ["Formato, pregunta del Capítulo I y APA 7", 1]]}, {"id": "E8", "t": "Programa justificado y esquemas funcionales", "fecha": "Mié 6 ene 2027, 10:00", "doc": "5.4 · 5.5 · 5.6", "clase": "Mié 23 dic · Clasificación de necesidades y diseño funcional", "concepto": "El programa ya se trabaja en Proyectos IX; aquí se justifica. Cada espacio responde a una necesidad y cada área tiene un origen (norma, análogo o cálculo). Los esquemas funcionales muestran cómo se relacionan los espacios según cinco principios: proximidad, secuencia, separación de flujos, control de acceso y agrupación por zona.", "pasos": ["Clasifiquen las necesidades del E7 por grado de acceso: pública, semipública, privada y servicio.", "Ubiquen cada espacio del programa de Proyectos IX en su zona, con la necesidad que atiende, los usuarios a la vez, el área y su origen.", "Hagan cinco fichas de requerimientos verificables.", "Dibujen el diagrama de burbujas por zonas y el de flujos por tipo de usuario, con los cruces resueltos.", "Expliquen tres decisiones funcionales: principio, criterio del 2.1 y esquema donde se ve."], "rubrica": [["Programa trazable al E7, con origen de cada área", 2], ["Fichas de requerimientos verificables", 2], ["Diagrama de burbujas por zonas", 2], ["Diagrama de flujos con cruces resueltos", 2], ["Tres decisiones funcionales", 1], ["Formato y APA 7", 1]]}, {"id": "E9", "t": "2.2 Marco contextual", "fecha": "Mié 13 ene 2027, 10:00", "doc": "2.2", "clase": "Vie 8 ene · Del diagnóstico al texto", "concepto": "El diagnóstico del sitio ya existe en el taller de Proyectos IX. En el documento del TFC se convierte en texto: cada figura lleva fuente y una lectura que dice qué significa para el proyecto. Un mapa sin interpretación es un anexo, no un marco contextual.", "pasos": ["Reúnan los mapas, fotos y datos del diagnóstico del taller y verifiquen la fuente de cada uno.", "Redacten 2.2.1 a 2.2.4: ubicación, medio físico y clima, medio construido y aspectos sociales, con una figura y una lectura por subapartado.", "Escriban el 2.2.5: por qué este terreno, con sus condicionantes (dimensiones, accesos, vistas, sol y viento, riesgo).", "Cierren cada subapartado con una frase: «para el proyecto, esto implica…»."], "rubrica": [["Cinco subapartados completos (2.2.1 a 2.2.5)", 2], ["Figuras con número, título y fuente", 2], ["Lectura propia de cada figura (qué implica para el proyecto)", 3], ["Selección y análisis del terreno con condicionantes", 2], ["Formato y APA 7", 1]]}, {"id": "E10", "t": "Modelos análogos y esquema funcional integrado", "fecha": "Mié 20 ene 2027, 10:00", "doc": "2.3 · 5.6 ajustado", "clase": "Mié 13 ene · Integración del esquema con el programa", "concepto": "Un análogo no se elige por la foto sino por el problema que resuelve. Se lee por su función (zonas, accesos, flujos, áreas), por su forma y por su estructura, y se le pregunta qué toma el proyecto. Lo que aprenden de los análogos ajusta su propio esquema funcional.", "pasos": ["Elijan tres modelos análogos, al menos uno de Ecuador o de América Latina, con fuente verificable.", "Para cada uno: ficha, análisis formal, funcional (redibujen su esquema de zonas y flujos) y estructural.", "Completen el cuadro comparativo de la plantilla (2.3.4) con la columna «aplicación en el proyecto».", "Ajusten su esquema funcional del E8 con lo aprendido y marquen qué cambió."], "rubrica": [["Tres análogos pertinentes, con fuente verificable", 2], ["Análisis funcional redibujado (zonas y flujos)", 3], ["Análisis formal y estructural", 1], ["Cuadro comparativo con aplicación al proyecto", 2], ["Esquema funcional integrado y cambios marcados", 2]]}, {"id": "E11", "t": "Matriz de relaciones y marco conceptual", "fecha": "Mié 27 ene 2027, 10:00", "doc": "5.7 · 2.4", "clase": "Mié 20 ene · Relaciones espaciales", "concepto": "La matriz de relaciones vuelve explícito lo que el diagrama de burbujas intuye: entre cada par de espacios, la relación es directa, indirecta o nula, y cada una tiene un motivo. El marco conceptual fija el significado de los términos clave del trabajo para que el lector y el grupo hablen de lo mismo.", "pasos": ["Armen la matriz de relaciones de todos los espacios del programa (directa, indirecta, nula).", "Justifiquen las relaciones directas con una actividad o un criterio del 2.1.", "Dibujen el diagrama de relaciones resultante, por zonas, y compárenlo con el esquema del E10.", "Redacten el 2.4: de ocho a doce términos clave, cada uno con definición, fuente en APA 7 y uso en el trabajo."], "rubrica": [["Matriz completa y coherente con el programa", 3], ["Relaciones directas justificadas", 2], ["Diagrama de relaciones por zonas", 2], ["Marco conceptual con fuentes", 2], ["Formato y APA 7", 1]]}, {"id": "E12", "t": "Estudio de áreas, zonificación y partido inicial", "fecha": "Mié 3 feb 2027, 10:00", "doc": "5.8 · 5.9", "clase": "Mié 27 ene · Estudio de áreas y zonificación", "concepto": "La zonificación es el primer momento en que el programa toca el terreno: las zonas se ubican según accesos, sol, viento, vistas y entorno. El partido es la idea rectora que organiza esa zonificación; en ELP llega a un esquema inicial y el anteproyecto sigue en Proyectos IX.", "pasos": ["Ajusten el cuadro de áreas por zona con circulación y muros, y comparen el total con el terreno (ocupación y niveles).", "Zonifiquen sobre el plano del terreno, con accesos, orientación y entorno.", "Prueben dos alternativas y elijan una con argumentos.", "Expliquen el partido inicial: idea rectora, organización general y relación con el espacio público."], "rubrica": [["Cuadro de áreas por zona, coherente con el terreno", 2], ["Zonificación sobre el terreno, con condicionantes", 3], ["Dos alternativas y elección argumentada", 2], ["Partido inicial explicado", 2], ["Formato y APA 7", 1]]}, {"id": "Examen 2P", "t": "Documento preliminar: capítulos II y V", "fecha": "Mié 10 feb 2027, 10:00 · Defensa vie 12 feb", "doc": "Cap. II (2.1–2.5) y Cap. V (5.1–5.9)", "clase": "Mié 3 y vie 5 feb · Factores condicionantes, marco legal y simulacro", "concepto": "El documento preliminar se arma con las entregas corregidas, sin empezar de nuevo. El examen evalúa la cadena completa: del marco teórico y el contexto a los criterios, y de los criterios al programa, la zonificación y el partido. Se suman el 2.5 Marco legal y normativo y los objetivos y criterios de diseño (5.1 y 5.2).", "pasos": ["Incorporen todas las entregas corregidas con su retroalimentación (Anexo E: respuesta a la retroalimentación).", "Redacten el 2.5: de la Constitución a la ordenanza y la norma técnica que rige su terreno y su tipología.", "Redacten 5.1 y 5.2: objetivos de diseño y criterios que salen del marco teórico, los análogos y el contexto.", "Revisen la coherencia: cada criterio aparece en una decisión del programa, la zonificación o el partido."], "rubrica": [["Rúbrica del examen sobre 20: se publicará en Moodle con la consigna", 20]]}];
+const DOC=[["2.1","Marco teórico","2.1"],["2.2","Marco contextual","E9"],["2.3","Modelos análogos","E10"],["2.4","Marco conceptual","E11"],["2.5","Marco legal y normativo","Examen 2P"],["5.1 · 5.2","Objetivos y criterios de diseño","Examen 2P"],["5.3","Análisis del usuario y requerimientos","E7"],["5.4 · 5.5","Programa de necesidades y programa arquitectónico","E8"],["5.6","Esquemas funcionales","E8 · E10"],["5.7","Matriz y diagramas de relaciones","E11"],["5.8","Estudio de áreas y zonificación","E12"],["5.9","Concepto y partido arquitectónico","E12 · Examen 2P"]];
+const RUTA=[["Semanas 1–7 · 12 oct–27 nov","Unidad 1: tema, problema, objetivos, variables, marco referencial y metodología",""],["Semana 8 · 30 nov–4 dic","Examen del primer parcial","exam"],["Semanas 9–11 · 7–23 dic","Requerimientos de usuarios y programa de necesidades",""],["24 dic–5 ene","Receso de fin de año","pause"],["Semanas 13–14 · 4–15 ene","Esquemas funcionales e integración con el programa",""],["Semanas 15–16 · 18–29 ene","Matriz de relaciones, estudio de áreas y zonificación",""],["Semana 17 · 1–5 feb","Factores condicionantes y partido arquitectónico",""],["Semana 18 · 8–16 feb","Carnaval (8–9 feb) · Examen del segundo parcial","exam"],["17–23 feb","Recuperación y mejoramiento · Fin del período: 25 feb 2027","pause"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cf="todo";
+function cal(){document.getElementById("cal").innerHTML=CAL.filter(r=>cf==="todo"||r[2]!=="clase"&&r[2]!=="pausa").map(([f,s,t,x])=>`<li class="${t==="pausa"?"pause":t==="examen"?"exam":t==="entrega"?"ent-d":""}"><div class="when">${esc(f)} <span class="wk">${esc(s)}</span>${t==="entrega"?' <span class="tag t-mid">Entrega</span>':t==="examen"?' <span class="tag t-no">Examen</span>':""}</div><div class="what">${esc(x)}</div></li>`).join("");}
+function ents(){document.getElementById("ents").innerHTML=ENT.map(e=>`<details class="card ent"><summary><span class="id">${esc(e.id)}</span><span class="t">${esc(e.t)}</span><span class="f">Cierre: ${esc(e.fecha)}</span></summary><div class="meta"><span class="tag t-ok">Clase: ${esc(e.clase)}</span><span class="tag t-mid">Documento: ${esc(e.doc)}</span></div><h3>Idea central</h3><p class="concept">${esc(e.concepto)}</p><h3>Paso a paso</h3><ol>${e.pasos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>${e.rubrica.length>1?`<h3>Rúbrica (sobre 10)</h3><div class="tablebox"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody>${e.rubrica.map(([c,n])=>`<tr><td>${esc(c)}</td><td>${n}</td></tr>`).join("")}</tbody></table></div>`:`<p class="note">${esc(e.rubrica[0][0])}.</p>`}</details>`).join("");}
+function doc(){document.getElementById("doc").innerHTML=DOC.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");}
+function tabs(){const ids=["calendario","entregas","documento","ruta","reglas"];const show=()=>{const h=location.hash.replace("#","");const id=ids.includes(h)?h:"calendario";ids.forEach(x=>{document.getElementById(x).classList.toggle("on",x===id);document.querySelector(`[data-tab="${x}"]`).classList.toggle("on",x===id);});};window.addEventListener("hashchange",show);show();}
+document.getElementById("timeline").innerHTML=RUTA.map(([w,t,c])=>`<li class="${c}"><div class="when">${w}</div><div class="what">${t}</div></li>`).join("");
+document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-c]").forEach(x=>x.classList.remove("on"));b.classList.add("on");cf=b.dataset.c;cal();}));
+cal();ents();doc();tabs();
 </script>
 </body>
 </html>
