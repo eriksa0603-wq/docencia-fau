@@ -72,6 +72,7 @@ section.panel.on{display:block}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600}
+.ent2{display:grid;grid-template-columns:200px 1fr;gap:14px}@media (max-width:720px){.ent2{grid-template-columns:1fr}}.ent2 svg,.mapsvg svg{width:100%;height:auto;background:var(--chip);border-radius:10px;color:var(--ug)}.lect{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -84,11 +85,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 <div class="wrap hero">
   <div class="kicker">Segundo parcial · Taller · Campus Delta</div>
   <h1>Del plan masa ajustado al anteproyecto urbano del Campus Delta</h1>
-  <p class="lead">Esta página reúne las seis entregas del segundo parcial: qué se entrega en cada fecha, en qué escala y formato, qué mapas se producen en el receso y qué proyectos premiados mirar antes de dibujar. Las entregas se acumulan: cada una corrige y completa la anterior.</p>
+  <p class="lead">Esta página reúne las seis entregas del segundo parcial: qué se entrega en cada fecha, en qué escala y formato, qué mapas se producen en el receso, qué leer para cada mapa y qué proyectos premiados mirar antes de dibujar. Las entregas se acumulan: cada una corrige y completa la anterior.</p>
   <div class="progress" aria-label="Avance acumulado por entrega">
-    <span style="width:20%" title="E0 · 20 %"></span><span class="break" style="width:35%" title="E1 · receso · 55 %"></span><span style="width:15%" title="E2 · 70 %"></span><span style="width:15%" title="E3 · 85 %"></span><span style="width:10%" title="E4 · 95 %"></span><span style="width:5%" title="E5 · 100 %"></span>
+    <span style="width:20%" title="E0 · 20 %"></span><span class="break" style="width:55%" title="E1 · receso · 75 %"></span><span style="width:10%" title="E2 · 85 %"></span><span style="width:5%" title="E3 · 90 %"></span><span style="width:5%" title="E4 · 95 %"></span><span style="width:5%" title="E5 · 100 %"></span>
   </div>
-  <div class="meta"><span>Avance acumulado del proyecto. En amarillo, el receso de fin de año: el tramo de mayor producción (del 20 % al 55 %).</span></div>
+  <div class="meta"><span>Avance acumulado del proyecto. En amarillo, el receso de fin de año: el tramo de mayor producción, del 20 % al 75 %, que es el avance que el plan analítico fija para la sesión crítica de la semana 13.</span></div>
   <div class="note"><strong>Modalidad virtual.</strong> Las actividades presenciales están suspendidas por el fenómeno de El Niño. Las sesiones son virtuales en el horario de clase y ninguna entrega exige ir al campus. Si se retoman las clases presenciales, las fechas se mantienen.</div>
 </div>
 
@@ -96,6 +97,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
   <a href="#calendario" data-tab="calendario" class="on">Calendario</a>
   <a href="#entregas" data-tab="entregas">Entregas</a>
   <a href="#mapas" data-tab="mapas">Mapas del receso</a>
+  <a href="#lecturas" data-tab="lecturas">Lecturas</a>
   <a href="#referentes" data-tab="referentes">Referentes</a>
   <a href="#reglas" data-tab="reglas">Reglas</a>
 </div></nav>
@@ -111,24 +113,43 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 
 <section class="panel" id="p-entregas">
   <h2>Qué se entrega en cada fecha</h2>
-  <p>El proyecto parte del plan masa ajustado y termina en un <strong>anteproyecto urbano</strong>: un plan maestro del Campus Delta y una pieza estratégica diseñada en detalle.</p>
+  <p>El proyecto parte del plan masa ajustado y termina en un <strong>anteproyecto urbano</strong>: un plan maestro del Campus Delta y una pieza estratégica diseñada en detalle. La ruta va de lo general a lo particular: estrategias, plan maestro, pieza, materialidad y comunicación.</p>
   <div id="list"></div>
   <p class="meta">Los dibujos de esta página son esquemas de orientación, no modelos para copiar.</p>
 </section>
 
 <section class="panel" id="p-mapas">
   <h2>Mapas del receso: del 23 de diciembre al 4 de enero</h2>
-  <p>El receso es el tramo de mayor producción: el proyecto pasa del 20 % al 55 %. Cada equipo produce estos mapas del plan maestro a escala 1:1000, sobre la misma base y con la misma leyenda. Todos se entregan juntos el <strong>jueves 7 de enero</strong> (E1).</p>
-  <div class="grid2" id="mapas"></div>
-  <div class="note">Cada mapa lleva una línea que dice qué estrategia del plan masa ajustado desarrolla (E1, E2…). Un mapa sin estrategia es un dibujo, no una propuesta.</div>
+  <p>El receso es el tramo de mayor producción: el proyecto pasa del 20 % al 75 %. Cada equipo produce seis mapas del plan maestro a escala 1:1000, sobre la misma base y con la misma leyenda. Se entregan juntos el <strong>jueves 7 de enero</strong> (E1). El primero, la lectura del campus actual, es la base de los demás.</p>
+  <div id="mapas"></div>
+  <div class="note">Cada mapa lleva dos líneas en la lámina: qué estrategia del plan masa ajustado desarrolla (E1, E2…) y qué lectura aplicó, con su página. Un mapa sin estrategia es un dibujo, no una propuesta.</div>
   <h3>Plan de trabajo sugerido</h3>
   <table>
     <tr><th>Días</th><th>Trabajo</th></tr>
-    <tr><td>23 al 26 dic</td><td>Base común del campus, viales y movilidad, variedad de usos</td></tr>
-    <tr><td>27 al 30 dic</td><td>Paisaje y áreas verdes, frente del estero</td></tr>
-    <tr><td>31 dic al 3 ene</td><td>Espacio público y conexión con los barrios, secciones 1:200, plan maestro integrado</td></tr>
-    <tr><td>4 al 6 ene</td><td>Ajustes con la corrección del martes 5, tabla de indicadores, modelo 3D</td></tr>
+    <tr><td>23 al 25 dic</td><td>Base común del campus y mapa de lectura del campus actual (Lynch)</td></tr>
+    <tr><td>26 al 28 dic</td><td>Viales y movilidad con la clasificación V1 a V7; variedad de usos</td></tr>
+    <tr><td>29 al 31 dic</td><td>Paisaje y áreas verdes; frente del estero</td></tr>
+    <tr><td>1 al 4 ene</td><td>Espacio público y conexión con los barrios; secciones por tipo de vía; plan maestro integrado</td></tr>
+    <tr><td>5 y 6 ene</td><td>Ajustes con la corrección del martes 5; autoevaluación con la lista de chequeo; tabla de indicadores</td></tr>
   </table>
+</section>
+
+<section class="panel" id="p-lecturas">
+  <h2>Lecturas obligatorias</h2>
+  <p>Cuatro guías de diseño de calles y espacio público son obligatorias, junto con dos textos clásicos de lectura urbana (Lynch y Cullen). La central es la <strong>Guía de Diseño de Calles de la Ciudad de Guayaquil</strong> (Alcaldía de Guayaquil, versión 1.0.0), porque usa la jerarquía vial del PUGS 2023-2027 de la ciudad. No se leen completas: cada mapa y cada entrega tiene sus páginas. Los PDF de las guías se publican en el aula virtual de Moodle.</p>
+  <table id="lect"></table>
+  <h3>Cómo se usa cada lectura</h3>
+  <ol>
+    <li>Lee las páginas indicadas antes de dibujar el mapa.</li>
+    <li>Anota en la lámina una decisión que tomaste gracias a la lectura, con la página. Por ejemplo: «La franja de circulación peatonal es de 2,40 m (Guía de Guayaquil, p. 106–111)».</li>
+    <li>Si la lectura contradice tu propuesta, corrige la propuesta o justifica por qué no aplica al Campus Delta.</li>
+  </ol>
+  <h3>De consulta</h3>
+  <ul>
+    <li><em>Manual de calles: diseño vial para ciudades mexicanas</em> (SEDATU y BID, 2019).</li>
+    <li>NOM-004-SEDATU-2023, Estructura y diseño para vías urbanas (México).</li>
+  </ul>
+  <p class="meta">Son normas y manuales de México: sirven para comparar criterios, no para fijar medidas en Guayaquil.</p>
 </section>
 
 <section class="panel" id="p-referentes">
@@ -142,11 +163,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     <li>Qué se traslada al Campus Delta y qué no, y por qué: clima, marea, escala, costo o actores.</li>
   </ol>
   <p class="meta">Un referente no reemplaza la evidencia del diagnóstico. La evidencia del atlas, del FODA y del diagnóstico del primer parcial va siempre primero.</p>
-  <h3>Lecturas para las entregas E2 y E3</h3>
-  <ul>
-    <li>Kevin Lynch (1960), <em>La imagen de la ciudad</em>: sendas, bordes, nodos, hitos y distritos.</li>
-    <li>Gordon Cullen (1961), <em>El paisaje urbano</em>: la visión serial del recorrido.</li>
-  </ul>
 </section>
 
 <section class="panel" id="p-reglas">
@@ -164,21 +180,51 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 </main>
 
 <footer><div class="wrap">Diseño Urbano II · FAU-UG · Arq. Erik Sánchez Armijos · CII 2026-2027. Esquemas de elaboración propia. Las obras de referencia pertenecen a sus autores; esta página solo enlaza a sus publicaciones.</div></footer>
-
 <script>
 const S = (body) => `<svg viewBox="0 0 240 170" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
-const T = (x,y,s) => `<text x="${x}" y="${y}" font-size="10" text-anchor="middle" fill="currentColor" stroke="none">${s}</text>`;
+const T = (x,y,s,sz=10) => `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" fill="currentColor" stroke="none">${s}</text>`;
+const EST = `<path d="M205 18c-12 40 12 85 0 132" stroke-width="7" opacity=".35"/>`;
 const SVG = {
- masa: S(`<path d="M20 25h200v115H20z" opacity=".5"/><path d="M200 25c-10 40 10 80 0 115" stroke-width="5" opacity=".5"/>
-  <rect x="40" y="45" width="40" height="30"/><rect x="95" y="45" width="50" height="25"/><rect x="45" y="95" width="60" height="30"/>
-  <circle cx="150" cy="105" r="14" stroke-dasharray="4 3"/><path d="M80 60h15M105 95l35 10"/>
-  ${T(150,109,'E2')}${T(60,64,'E1')}${T(75,114,'E3')}${T(120,160,'estrategias + implantación + matriz')}`),
- plan: S(`<path d="M20 25h200v115H20z" opacity=".5"/><path d="M200 25c-10 40 10 80 0 115" stroke-width="6" opacity=".45"/>
-  <path d="M20 70h170M20 110h170M90 25v115" stroke-width="3"/><rect x="120" y="75" width="55" height="30" stroke-dasharray="4 3" stroke-width="3"/>
-  <circle cx="45" cy="45" r="6"/><circle cx="60" cy="125" r="6"/>${T(147,94,'pieza')}${T(120,160,'plan maestro 1:1000')}`),
+ matriz: S(`<rect x="15" y="22" width="210" height="112"/><path d="M15 44h210M50 22v112M85 22v112M120 22v112M155 22v112M190 22v112"/>
+  <path d="M15 72h210M15 100h210" opacity=".5"/>${T(32,37,'conflicto',8)}${T(67,37,'evidencia',8)}${T(102,37,'acción',8)}${T(137,37,'meta',8)}${T(172,37,'lugar',8)}${T(207,37,'referente',8)}
+  ${T(32,62,'E1',9)}${T(32,90,'E2',9)}${T(32,118,'E3',9)}<path d="M55 58l25 0M90 58l25 0M125 58l25 0" stroke-dasharray="3 3"/>${T(120,156,'matriz de trazabilidad de las estrategias')}`),
+ masa: S(`<path d="M15 20h180v118H15z" opacity=".5"/>${EST}
+  <rect x="32" y="40" width="42" height="28"/><rect x="92" y="38" width="50" height="24"/><rect x="38" y="92" width="58" height="28"/>
+  <circle cx="150" cy="104" r="15" stroke-dasharray="4 3"/><rect x="112" y="72" width="28" height="18" stroke-dasharray="4 3"/>
+  ${T(53,58,'E1')}${T(67,110,'E3')}${T(150,108,'P1')}${T(126,85,'P2')}${T(120,160,'implantación + dos piezas candidatas (P1, P2)')}`),
+ lynch: S(`<path d="M15 20h180v118H15z" opacity=".4"/>${EST}
+  <path d="M15 80h180M100 20v118" stroke-width="3"/><path d="M190 20v118" stroke-width="5"/>
+  <circle cx="100" cy="80" r="9"/><circle cx="40" cy="80" r="6"/><path d="M150 40l8 16h-16z"/>
+  <g opacity=".5"><path d="M25 95l20 20M35 95l20 20M45 95l20 20M55 95l20 20"/></g>
+  ${T(62,72,'senda',9)}${T(178,30,'borde',9)}${T(100,100,'nodo',9)}${T(150,66,'hito',9)}${T(50,132,'distrito',9)}${T(120,160,'lectura del campus actual (Lynch)')}`),
+ viales: S(`<path d="M15 20h180v118H15z" opacity=".4"/>${EST}
+  <path d="M15 30h180" stroke-width="6"/><path d="M15 80h180" stroke-width="4"/><path d="M60 30v108M140 30v108" stroke-width="2.5"/>
+  <path d="M60 110h80" stroke-width="1.5" stroke-dasharray="2 4"/><path d="M175 30v108" stroke-width="1.5" stroke-dasharray="6 3"/>
+  ${T(110,25,'V2 arterial',9)}${T(110,75,'V3 colectora',9)}${T(75,125,'V5',9)}${T(100,106,'V7 peatonal',9)}${T(120,160,'jerarquía vial V1 a V7 del PUGS')}`),
+ usos: S(`<path d="M15 20h180v118H15z" opacity=".4"/>${EST}
+  <path d="M100 20v118" stroke-width="5" opacity=".5"/>
+  <rect x="28" y="32" width="50" height="34"/><rect x="122" y="32" width="50" height="34"/><rect x="28" y="92" width="50" height="34"/><rect x="122" y="92" width="50" height="34" stroke-dasharray="4 3"/>
+  ${T(53,53,'académico',9)}${T(147,53,'servicios',9)}${T(53,113,'deporte',9)}${T(147,113,'abierto',9)}${T(147,123,'al barrio',9)}${T(100,15,'eje',9)}${T(120,160,'usos ordenados por un eje')}`),
+ verde: S(`<path d="M15 20h180v118H15z" opacity=".4"/>${EST}
+  <path d="M15 80h180" stroke-width="2"/>${[30,55,80,105,130,155].map(x=>`<circle cx="${x}" cy="70" r="7"/><circle cx="${x}" cy="90" r="7"/>`).join('')}
+  <path d="M60 40c30 0 60 10 120 25" stroke-dasharray="5 4"/><path d="M176 60l8 6-9 3"/><ellipse cx="60" cy="118" rx="22" ry="9"/>
+  ${T(60,121,'jardín de lluvia',8)}${T(110,36,'agua lluvia al estero',9)}${T(120,160,'arbolado de sombra · suelo permeable')}`),
+ borde: S(`<path d="M15 60h60l20 20h30l20 20h30" stroke-width="3"/><path d="M175 100c15 0 25 8 50 8" stroke-width="2"/>
+  <path d="M120 112h105" stroke-dasharray="6 4"/><path d="M150 96h75" stroke-dasharray="2 4"/>
+  <circle cx="40" cy="45" r="12"/><path d="M40 57v3"/><path d="M190 100v-18M200 102v-14M210 104v-16" opacity=".7"/>
+  ${T(45,75,'sendero',9)}${T(110,95,'terraza',9)}${T(205,78,'manglar',9)}${T(170,90,'marea alta',8)}${T(200,124,'marea baja',8)}${T(120,155,'sección del borde con niveles que el agua ocupa')}`),
+ conexion: S(`<rect x="60" y="40" width="110" height="80" stroke-width="3"/>${EST}
+  <path d="M60 80H15M115 40V15M115 120v25M170 80h28" stroke-width="2.5"/><path d="M20 76l-5 4 5 4M111 20l4-5 4 5M111 140l4 5 4-5"/>
+  <circle cx="115" cy="80" r="10"/><path d="M60 72v16M107 40h16M107 120h16" stroke-width="5" opacity=".6"/>
+  ${T(30,70,'barrio',9)}${T(140,25,'barrio',9)}${T(140,140,'avenida',9)}${T(212,70,'otra orilla',8)}${T(115,100,'plaza',9)}${T(120,163,'campus abierto: accesos y cruces')}`),
+ seccion: S(`<path d="M10 125h220" stroke-width="3"/><path d="M10 125v-8h58v8M172 125v-8h58v8"/>
+  <path d="M52 117V78M188 117V78"/><circle cx="52" cy="66" r="13"/><circle cx="188" cy="66" r="13"/><path d="M95 125v-4M120 125v-4M145 125v-4" opacity=".6"/>
+  <path d="M10 140h30M40 140h18M58 140h10" stroke-width="1.5"/><path d="M10 136v8M40 136v8M58 136v8M68 136v8" stroke-width="1"/>
+  ${T(25,154,'FCP 1,80–2,40',8)}${T(52,166,'FMU 0,60',8)}${T(120,110,'calzada',9)}${T(120,20,'sección por tipo de vía · 1:200',10)}`),
  pieza: S(`<path d="M20 125h200" stroke-width="4"/><path d="M180 125c10-10 20-10 40-10" stroke-width="3" opacity=".6"/>
   <path d="M30 125v-10h60v10M120 125v-6h50"/><circle cx="105" cy="85" r="18"/><path d="M105 103v22"/><circle cx="155" cy="95" r="12"/><path d="M155 107v12"/>
-  <circle cx="70" cy="110" r="4"/>${T(120,150,'planta 1:500 · cortes 1:200 · recorrido serial')}`),
+  <rect x="30" y="30" width="36" height="24"/><rect x="72" y="30" width="36" height="24"/><rect x="114" y="30" width="36" height="24"/><path d="M38 46l20-8M80 46l20-8M122 46l20-8" opacity=".6"/>
+  ${T(120,150,'planta 1:500 · cortes 1:200 · recorrido serial desde el 3D')}`),
  detalle: S(`<rect x="20" y="30" width="200" height="90"/><path d="M20 60h200M20 90h200M60 30v90M100 30v90M140 30v90M180 30v90" opacity=".5"/>
   <circle cx="60" cy="75" r="14"/><path d="M150 50v40M140 50h20"/><path d="M20 135h200" stroke-dasharray="6 4"/>${T(120,160,'pisos · vegetación · mobiliario · drenaje')}`),
  lamina: S(`<rect x="20" y="20" width="110" height="140"/><rect x="30" y="30" width="90" height="55"/><path d="M30 95h90M30 105h70M30 115h80"/>
@@ -200,41 +246,59 @@ const REF = {
 };
 const R = Object.fromEntries(Object.entries(REF).map(([k,v])=>[k,`<a href="${v.u}" target="_blank" rel="noopener">${v.n}</a>`]));
 
+const GYE='Guía de Diseño de Calles de Guayaquil', WRI1='WRI, Entornos urbanos caminables y seguros', WRI2='WRI, Ciudades más seguras mediante el diseño', UCE='UCE, Manual de diseño de calles activas y caminables';
+
 const E = [
- {id:'E0', fecha:'Martes 22 de diciembre', pct:20, tl:'Plan masa ajustado', t:'Plan masa ajustado', svg:'masa',
-  items:['Estrategias del diseño urbano, con su código (E1, E2…), objetivo y meta medible.','Implantación del diseño urbano: el plan masa ajustado, con la ubicación y el código de cada estrategia.','Matriz de trazabilidad de las estrategias: conflicto del diagnóstico, evidencia (atlas, FODA o diagnóstico del 1P), acción, meta, lugar en el plano y referente.','No se presentan fichas.'],
+ {id:'E0', fecha:'Martes 22 de diciembre', pct:20, tl:'Plan masa ajustado', t:'Plan masa ajustado', svg:['matriz','masa'],
+  items:['Estrategias del diseño urbano, con su código (E1, E2…), objetivo y meta medible.','Implantación del diseño urbano: el plan masa ajustado, con la ubicación y el código de cada estrategia.','Matriz de trazabilidad de las estrategias: conflicto del diagnóstico, evidencia (atlas, FODA o diagnóstico del 1P), acción, meta, lugar en el plano y referente.','Dos piezas estratégicas candidatas (P1 y P2), marcadas en la implantación, con una frase que justifica cada una.','No se presentan fichas.'],
   formato:'Un PDF por equipo, A3 horizontal', ref:['rica','pui']},
- {id:'E1', fecha:'Jueves 7 de enero', pct:55, tl:'Entrega del receso', t:'Plan maestro completo', svg:'plan',
-  items:['Mapas del plan maestro a escala 1:1000: viales y movilidad, variedad de usos, paisaje y áreas verdes, frente del estero, espacio público y conexión con los barrios (ver la pestaña Mapas del receso).','Plan maestro integrado a escala 1:1000.','Tres secciones urbanas propuestas a escala 1:200 frente a las actuales: una avenida, una vía interna y el borde del estero.','Elección y justificación de la pieza estratégica.','Tabla de indicadores: valor actual y meta.','Modelo 3D del plan.'],
+ {id:'E1', fecha:'Jueves 7 de enero', pct:75, tl:'Entrega del receso · sesión crítica', t:'Plan maestro completo', svg:['lynch','seccion'],
+  items:['Seis mapas del plan maestro a escala 1:1000: lectura del campus actual (Lynch), viales y movilidad, variedad de usos, paisaje y áreas verdes, frente del estero, y espacio público y conexión con los barrios. Ver la pestaña Mapas del receso.','Plan maestro integrado a escala 1:1000.','Clasificación de cada vía del campus y de su entorno según la jerarquía V1 a V7 del PUGS, y una sección propuesta a escala 1:200 por cada tipo de vía presente, frente a la actual. Siempre una sección del borde del estero.','Confirmación de la pieza estratégica, elegida entre P1 y P2.','Tabla de indicadores con valor actual y meta, ordenada en tres grupos: cambios físicos y operativos, cambios de uso y función, e impactos.','Autoevaluación con la lista de chequeo del Anexo II de la Guía de Guayaquil.'],
   formato:'PDF en Moodle hasta las 17:00', ref:['madrid','bishan']},
- {id:'E2', fecha:'Jueves 14 de enero', pct:70, tl:'Pin-up', t:'Pieza estratégica: forma urbana y percepción', svg:'pieza',
-  items:['Planta de la pieza a escala 1:500 o 1:250, con niveles, pavimentos, vegetación, zonas de estancia y accesibilidad universal.','Cortes a escala 1:200 de la pieza, los edificios y el borde.','Lectura de la forma urbana: sendas, bordes, nodos, hitos y distritos (Lynch).','Recorrido serial: de 5 a 8 vistas a nivel peatonal tomadas del modelo 3D (Cullen).','Volumetría de las edificaciones propuestas, si las hay.'],
+ {id:'E2', fecha:'Jueves 14 de enero', pct:85, tl:'Pin-up', t:'Pieza estratégica: forma urbana y percepción', svg:['pieza'],
+  items:['Modelo 3D del plan maestro y de la pieza.','Planta de la pieza a escala 1:500 o 1:250, con niveles, pavimentos, vegetación, zonas de estancia y accesibilidad universal.','Cortes a escala 1:200 de la pieza, los edificios y el borde.','Lectura de la forma urbana de la pieza: sendas, bordes, nodos, hitos y distritos (Lynch).','Recorrido serial: de 5 a 8 vistas a nivel peatonal tomadas del modelo 3D (Cullen).'],
   formato:'Láminas en PDF', ref:['yanweizhou','houtan']},
- {id:'E3', fecha:'Jueves 21 de enero', pct:85, tl:'Pin-up', t:'Anteproyecto urbano: materialidad, paisaje y prospectiva', svg:'detalle',
-  items:['Pisos, especies vegetales nativas, mobiliario, iluminación, drenaje y manejo del agua lluvia.','Detalles en esquema a escala 1:50 o 1:20.','Tres perspectivas a nivel peatonal, una desde el borde del estero.','Prospectiva: fases, actores responsables y escenario a largo plazo.','Indicadores antes y después del proyecto.','Memoria descriptiva.'],
+ {id:'E3', fecha:'Jueves 21 de enero', pct:90, tl:'Pin-up', t:'Anteproyecto urbano: materialidad, paisaje y prospectiva', svg:['detalle'],
+  items:['Pisos, especies vegetales nativas, mobiliario, iluminación, drenaje y manejo del agua lluvia.','Medidas de pacificación del tránsito en las vías de la pieza.','Detalles en esquema a escala 1:50 o 1:20.','Tres perspectivas a nivel peatonal, una desde el borde del estero.','Prospectiva: fases, actores responsables y escenario a largo plazo.','Indicadores antes y después del proyecto, con los tres grupos de la E1.','Segunda autoevaluación con la lista de chequeo del Anexo II.','Memoria descriptiva.'],
   formato:'Láminas y memoria en PDF', ref:['cheonggye','parquesrio']},
- {id:'E4', fecha:'Jueves 28 de enero', pct:95, tl:'Simulacro EXPOFAU', t:'Simulacro de EXPOFAU', svg:'lamina',
+ {id:'E4', fecha:'Jueves 28 de enero', pct:95, tl:'Simulacro EXPOFAU', t:'Simulacro de EXPOFAU', svg:['lamina'],
   items:['Paneles en versión casi final.','Infografía de la propuesta.','Maqueta o modelo 3D final.','Exposición de 5 minutos por equipo con coevaluación entre pares.'],
   formato:'Presentación en la sesión (por videollamada si sigue la modalidad virtual)', ref:[]},
- {id:'E5', fecha:'Semana del 10 al 16 de febrero', pct:100, tl:'Examen 2P', t:'Examen del segundo parcial', svg:'jurado',
+ {id:'E5', fecha:'Semana del 10 al 16 de febrero', pct:100, tl:'Examen 2P', t:'Examen del segundo parcial', svg:['jurado'],
   items:['Defensa del anteproyecto urbano con paneles y maqueta o modelo 3D.','Portafolio completo en PDF: diagnóstico del 1P corregido, plan masa ajustado y entregas E1 a E4.','Infografía de la propuesta.'],
   formato:'Defensa según la modalidad vigente', ref:[]}
 ];
 
 const MAPAS = [
- {t:'Viales y movilidad', d:'Jerarquía de vías internas, red peatonal y ciclista continua, accesos desde las avenidas, parqueo reducido o reubicado y paradas de transporte público.', ref:['madrid','cheonggye','pui']},
- {t:'Variedad de usos', d:'Usos propuestos (académico, recreativo, servicios, comercio, verde, borde), qué se abre al barrio y en qué horario, y el eje que los ordena.', ref:['rica','pui']},
- {t:'Paisaje y áreas verdes', d:'Red de verde continua, arbolado de sombra con especies nativas, superficie permeable y recorrido del agua lluvia hasta el estero.', ref:['bishan','houtan','parquesrio']},
- {t:'Frente del estero', d:'Tratamiento del borde por tramos: tipo de orilla propuesta, niveles que el agua puede ocupar, accesos al agua, manglar y depuración. Base: atlas e imágenes satelitales y de calle, con fuente y fecha.', ref:['bishan','houtan','yanweizhou']},
- {t:'Espacio público y conexión con los barrios', d:'Nodos, plazas, ejes y cruces que unen el campus con los barrios vecinos y con la otra orilla.', ref:['yanweizhou','madrid','pui']}
+ {t:'0 · Lectura del campus actual', svg:'lynch', d:'Sendas, bordes, nodos, hitos y distritos del campus tal como está hoy. Es la base de los otros cinco mapas: cada propuesta responde a algo que este mapa muestra.', lect:'Lynch (1960), <em>La imagen de la ciudad</em>, los cinco elementos.', ref:[]},
+ {t:'1 · Viales y movilidad', svg:'viales', d:'Clasificación de cada vía según la jerarquía V1 a V7 del PUGS, red peatonal y ciclista continua, accesos desde las avenidas, parqueo reducido o reubicado y paradas de transporte público.', lect:`${GYE}, sistema vial urbano (p. 27) y propuestas por tipo de vía (pp. 238–267).`, ref:['madrid','cheonggye']},
+ {t:'2 · Variedad de usos', svg:'usos', d:'Usos propuestos (académico, recreativo, servicios, comercio, verde, borde), qué se abre al barrio y en qué horario, y el eje que los ordena. El campus se lee como un equipamiento con su entorno.', lect:`${WRI1}, capítulo 2: usuarios, escala de estudio y funcionalidad de equipamientos (p. 21).`, ref:['rica','pui']},
+ {t:'3 · Paisaje y áreas verdes', svg:'verde', d:'Red de verde continua, arbolado de sombra con especies nativas, superficie permeable y recorrido del agua lluvia hasta el estero.', lect:`${GYE}, áreas verdes y arbolado (p. 130). ${WRI1}, capítulo 5: infraestructura verde.`, ref:['bishan','parquesrio']},
+ {t:'4 · Frente del estero', svg:'borde', d:'Tratamiento del borde por tramos: tipo de orilla, niveles que el agua puede ocupar, accesos al agua, manglar y depuración. Base: atlas e imágenes satelitales y de calle, con fuente y fecha.', lect:`${WRI1}, sección 4.9, Malecón (p. 107). Clase de borde urbano e hidrología del martes 22.`, ref:['bishan','houtan','yanweizhou']},
+ {t:'5 · Espacio público y conexión con los barrios', svg:'conexion', d:'Nodos, plazas, ejes y cruces que unen el campus con los barrios vecinos y con la otra orilla. Cada acceso lleva su sección.', lect:`${WRI2}, tamaño de cuadras, conectividad y acceso a destinos (pp. 21–27). ${UCE}, calles caminables y redes peatonales.`, ref:['yanweizhou','pui']}
+];
+
+const LECT = [
+ ['E0 · 22 dic', 'Clase de borde urbano e hidrología', 'Material de la sesión', 'Base del mapa del frente del estero'],
+ ['E1 · mapa 0', 'Lynch, <em>La imagen de la ciudad</em>', 'Los cinco elementos', 'Lectura del campus actual'],
+ ['E1 · mapa 1', GYE, 'p. 27 y pp. 238–267', 'Clasificación V1 a V7 y secciones por tipo'],
+ ['E1 · secciones', GYE, 'pp. 106–111: aceras y franjas', 'Franja peatonal de 2,40 m ideal y 1,80 m mínima; mobiliario 0,60 m; alcorque 1,00 m'],
+ ['E1 · mapa 2', WRI1, 'cap. 2 (p. 21)', 'El campus como equipamiento y su entorno'],
+ ['E1 · mapa 3', `${GYE} y ${WRI1}`, 'p. 130 y cap. 5', 'Arbolado, pavimento permeable, jardín de lluvia'],
+ ['E1 · mapa 4', WRI1, 'sección 4.9 (p. 107)', 'Malecón y borde de agua'],
+ ['E1 · mapa 5', `${WRI2} y ${UCE}`, 'pp. 21–27; redes peatonales', 'Cuadras, conectividad y continuidad peatonal'],
+ ['E1 · indicadores', GYE, 'pp. 70–76', 'Tres grupos: físicos y operativos, uso y función, impactos'],
+ ['E1 y E3 · autoevaluación', GYE, 'Anexo II (p. 306)', 'Lista de chequeo de proyectos de calles'],
+ ['E2 · recorrido serial', 'Cullen, <em>El paisaje urbano</em>', 'La visión serial', 'Vistas peatonales desde el modelo 3D'],
+ ['E3 · pacificación', `${GYE} y ${WRI2}`, 'p. 205; pp. 29–39', 'Medidas de tránsito calmado en la pieza']
 ];
 
 const TL = [
  {d:'Jue 17 dic', t:'Corrección virtual: estrategias, implantación y matriz de trazabilidad', c:''},
- {d:'Mar 22 dic', t:'E0 · Plan masa ajustado', c:''},
- {d:'23 dic al 4 ene', t:'Receso de fin de año: mapas del plan maestro (del 20 % al 55 %)', c:'pause'},
- {d:'Mar 5 ene', t:'Corrección del avance del plan maestro', c:''},
- {d:'Jue 7 ene', t:'E1 · Entrega del receso: plan maestro completo', c:''},
+ {d:'Mar 22 dic', t:'E0 · Plan masa ajustado, crítica y clase de borde urbano e hidrología', c:''},
+ {d:'23 dic al 4 ene', t:'Receso de fin de año: seis mapas del plan maestro (del 20 % al 75 %)', c:'pause'},
+ {d:'Mar 5 ene', t:'Corrección del plan maestro y autoevaluación con la lista de chequeo', c:''},
+ {d:'Jue 7 ene', t:'E1 · Entrega del receso y sesión crítica: plan maestro completo', c:''},
  {d:'Mar 12 ene', t:'Clase: forma urbana y percepción', c:''},
  {d:'Jue 14 ene', t:'E2 · Pieza estratégica (pin-up)', c:''},
  {d:'Mar 19 ene', t:'Clase: prospectiva, imagen y paisaje urbano', c:''},
@@ -249,11 +313,12 @@ const TL = [
 document.getElementById('tl').innerHTML = TL.map(x=>`<li class="${x.c}"><span class="d">${x.d}</span><br><span class="t">${x.t}</span></li>`).join('');
 const refline = r => r.length ? `<div class="refs"><strong>Mira antes de dibujar:</strong> ${r.map(k=>R[k]).join(' · ')}</div>` : '';
 document.getElementById('list').innerHTML = E.map(e=>`<article class="card ent" id="${e.id}">
- <figure>${SVG[e.svg]}<figcaption>Esquema de orientación · ${e.id}</figcaption></figure>
+ <figure>${e.svg.map(s=>SVG[s]).join('<div style="height:8px"></div>')}<figcaption>Esquemas de orientación · ${e.id}</figcaption></figure>
  <div><h3>${e.id} · ${e.t} <span class="tag pct">${e.pct} %</span>${e.tl?`<span class="tag">${e.tl}</span>`:''}</h3>
  <div class="meta"><span>📅 ${e.fecha}</span><span>· ${e.formato}</span></div>
  <ul>${e.items.map(i=>`<li>${i}</li>`).join('')}</ul>${refline(e.ref)}</div></article>`).join('');
-document.getElementById('mapas').innerHTML = MAPAS.map(m=>`<div class="card"><h3 style="margin-top:0">${m.t}</h3><p>${m.d}</p>${refline(m.ref)}</div>`).join('');
+document.getElementById('mapas').innerHTML = MAPAS.map(m=>`<article class="card ent2" style="margin:14px 0"><div class="mapsvg">${SVG[m.svg]}</div><div><h3 style="margin-top:0">${m.t}</h3><p>${m.d}</p><div class="lect"><strong>Lectura:</strong> ${m.lect}</div>${refline(m.ref)}</div></article>`).join('');
+document.getElementById('lect').innerHTML = '<tr><th>Para</th><th>Documento</th><th>Qué leer</th><th>Qué se aplica</th></tr>' + LECT.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 const card = v => `<div class="card"><p class="meta" style="margin:0 0 4px"><span class="tag pct">${v.p}</span></p><p style="margin:4px 0"><strong><a href="${v.u}" target="_blank" rel="noopener">${v.n}</a></strong><br><span class="meta">${v.a} · ${v.l}</span></p><p>${v.q}</p></div>`;
 document.getElementById('refs').innerHTML = Object.values(REF).map(card).join('');
 
@@ -262,7 +327,7 @@ function show(tab){
  document.querySelectorAll('section.panel').forEach(s=>s.classList.toggle('on',s.id==='p-'+tab));
 }
 document.querySelectorAll('nav.tabs a').forEach(a=>a.onclick=ev=>{ev.preventDefault();show(a.dataset.tab);history.replaceState(null,'','#'+a.dataset.tab);});
-const h = location.hash.slice(1); if (['calendario','entregas','mapas','referentes','reglas'].includes(h)) show(h);
+const h = location.hash.slice(1); if (['calendario','entregas','mapas','lecturas','referentes','reglas'].includes(h)) show(h);
 </script>
 </body>
 </html>
